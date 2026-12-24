@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4eddb">
+<title>مرصد 1900 | لعبة التحولات الكبرى للعالم الرأسمالي</title>
+<style>
+:root{
+  --navy:#123e43;
+  --navy-2:#205258;
+  --ink:#173c40;
+  --muted:#576c69;
+  --paper:#fff9e9;
+  --white:#fffefa;
+  --cyan:#48d4bf;
+  --cyan-dark:#096e69;
+  --gold:#ffc556;
+  --orange:#cb4928;
+  --green:#087354;
+  --green-bg:#e0f5e7;
+  --red:#b93d32;
+  --red-bg:#ffebe1;
+  --purple:#0b7972;
+  --line:#ddd2b8;
+  --shadow:0 16px 35px #563c1915,0 3px 0 #bda97c55;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{min-height:100%;background:#f4eddb}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;
+  padding:clamp(14px,2.4vh,28px) clamp(16px,4vw,68px);
+  color:var(--ink);
+  background:radial-gradient(ellipse at 50% 32%,#fffdf2aa,transparent 76%),radial-gradient(#987e4d20 .85px,transparent 1px) 0 0/7px 7px,#f4eddb;
+  font-family:Tahoma,Arial,'Segoe UI',sans-serif;
+  line-height:1.6;
+}
+body:has(.modal-backdrop:not([hidden])){overflow:hidden}
+svg{display:block}
+button{color:inherit}
+button svg{pointer-events:none}
+button{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+button:disabled{cursor:not-allowed;opacity:.5}
+#app{max-width:1220px;margin:0 auto}
+.topbar,.brand,.top-actions,.start-actions,.travel-meta,.best-score{display:flex;align-items:center}
+.topbar{justify-content:space-between;gap:12px;margin-bottom:clamp(14px,2.5vh,26px)}
+.brand{gap:12px;min-width:0}
+.brand-mark{width:54px;height:54px;flex:none;color:var(--navy)}
+.brand-mark svg{width:100%;height:100%}
+.brand-title{font-size:1.52rem;font-weight:900;line-height:1.25}
+.brand-subtitle{font-size:.83rem;color:#5a6d65;font-weight:700;margin-top:2px}
+.top-actions{gap:10px;flex:none}
+.best-score{gap:7px;font-size:.88rem;font-weight:700;border-left:1px solid #cabc9e;padding-left:19px;margin-left:8px}
+.best-score svg{width:24px;height:24px}
+.best-score b{font-size:1.06rem;font-variant-numeric:tabular-nums}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid #cfc2a5;border-radius:50%;color:var(--navy);background:#fffaf0;cursor:pointer;box-shadow:0 2px 0 #c9bc9e80;transition:.18s}
+.icon-btn svg{width:22px;height:22px}
+.icon-btn:hover{background:#fff;transform:translateY(-2px);border-color:#29766f}
+#soundBtn .off,#soundBtn.muted .on{display:none}
+#soundBtn.muted .off{display:block}
+.screen{background:var(--paper);border:1px solid #cdbb94;border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.start-grid{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(475px,61vh,570px);background:linear-gradient(115deg,#ffeaae,#fff7df 65%,#fff9e9)}
+.start-copy{position:relative;width:49%;padding:38px clamp(28px,4vw,64px) 36px 0;z-index:2}
+.start-copy:before{content:'';position:absolute;right:0;top:0;bottom:0;width:9px;background:repeating-linear-gradient(0deg,#bf4626 0 22px,transparent 22px 33px,#1d6863 33px 55px,transparent 55px 66px);opacity:.18}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#95601f;font-weight:800;font-size:.94rem}
+.eyebrow:before{content:'';width:29px;height:2px;background:#cc8b39}
+.eyebrow:after{content:'✦';font-size:1.12rem;color:#bc7626}
+h1{margin:12px 0 16px;color:var(--navy);font-family:Tahoma,Arial,sans-serif;font-size:clamp(2.6rem,4.7vw,4.2rem);font-weight:900;line-height:1.25}
+h1 span{display:block;color:#be4626}
+.lead{margin:0;max-width:475px;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.9;color:#365958;font-weight:500}
+.lead b{color:#075e5d}
+.start-actions{gap:13px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:47px;border:0;border-radius:13px;padding:11px 19px;font-weight:900;cursor:pointer;transition:transform .16s,box-shadow .16s,background .16s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:translateY(2px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-primary{color:#fffaf0;background:#c84726;border:1px solid #ab381d;box-shadow:0 4px 0 #8e301b,0 8px 14px #a7492325}
+.btn-primary:hover:not(:disabled){background:#dc542d}
+.btn-secondary{color:var(--navy);background:#fffcf2;border:1.5px solid #9baca0;box-shadow:0 3px 0 #c5c4a9}
+.btn-secondary:hover:not(:disabled){background:#e7f4e9}
+.start-actions .btn{min-height:56px;padding:11px 24px;font-size:1.07rem}
+.start-actions .btn-primary{min-width:183px;font-size:1.18rem}
+.btn-ghost{color:var(--navy);background:transparent;border:1px solid #b6bca7}
+.travel-meta{margin-top:28px;gap:15px;font-size:.84rem;color:#556a60;font-weight:700}
+.travel-meta span{display:inline-flex;align-items:center;gap:6px}
+.travel-meta span+span{border-right:1px solid #d4c8a7;padding-right:15px}
+.travel-meta svg{width:18px;height:18px;color:#34746d}
+.start-art{position:absolute;z-index:0;inset:0 auto 0 0;width:66%;overflow:hidden;direction:ltr}
+.start-art:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 60%,#fff6db28 70%,#fff7dfdc 89%,#fff7df 100%);mask-image:linear-gradient(90deg,black 90%,transparent 100%)}
+.vista{position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(90deg,black 72%,transparent 100%)}
+.noor-poster{position:absolute;width:59%;height:86%;bottom:10.1%;left:11%;z-index:1;overflow:visible;filter:drop-shadow(0 9px 4px #132f3433)}
+.gear-slow,.gear-fast{transform-box:fill-box;transform-origin:center}
+.gear-slow{animation:spin 13s linear infinite}
+.gear-fast{animation:spinReverse 8s linear infinite}
+.train-float{animation:float 2.7s ease-in-out infinite}
+.spark{animation:spark 1.8s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinReverse{to{transform:rotate(-360deg)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes spark{to{opacity:.25}}
+.route{position:relative;display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:0;padding:20px 4% 19px;background:#fffbef;border-top:1px solid #d7c59e}
+.route:before{content:'';position:absolute;top:50px;right:15.5%;left:15.5%;border-top:2px dashed #bca779}
+.route li{position:relative;display:grid;justify-items:center;gap:6px;text-align:center;font-size:1rem;font-weight:900}
+.route li:not(:last-child):after{content:'';position:absolute;top:26px;left:-5px;width:9px;height:9px;background:#c28d42;border:3px solid #fffbef;transform:rotate(45deg)}
+.stop-icon{position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--stop);border:2px solid var(--edge);box-shadow:0 0 0 6px #fffbef;color:var(--navy)}
+.stop-icon svg{width:40px;height:40px}
+.stop-icon b{position:absolute;right:-6px;bottom:-3px;width:23px;height:23px;border:2px solid #fffbef;border-radius:50%;background:#16484a;color:#fff9df;font:700 13px/19px Arial}
+.game-screen{padding:0 0 13px;background:#fff9eb}
+.hud{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:0;background:#123f43;color:#fff9dd;padding:12px 0}
+.hud-stat{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;padding:4px 12px;position:relative}
+.hud-stat+.hud-stat{border-right:1px solid #ffffff34}
+.hud-label{color:#c5dfd5;font-size:.88rem;font-weight:700}
+.hud-value{color:#fff9e8;font-size:1.22rem;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+#scoreHud{color:#ffd477}
+#livesHud{color:#ff886b;letter-spacing:4px;font-size:1.48rem;line-height:1.2}
+.hud-value.danger{color:#ff997d;animation:pulse .7s infinite alternate}
+@keyframes pulse{to{transform:scale(1.06)}}
+.evidence-track{position:absolute;right:15%;bottom:-3px;width:70%;height:5px;border-radius:9px;background:#386367;overflow:hidden}
+.evidence-fill{height:100%;width:0;background:var(--gold);transition:width .25s}
+.canvas-shell{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:46px minmax(0,1fr) 46px;height:clamp(385px,calc(100dvh - 300px),630px);overflow:hidden;background:#fff7df}
+#gameCanvas{grid-area:2/1;display:block;width:100%;height:100%;min-height:0;touch-action:none;cursor:grab}
+#gameCanvas:active{cursor:grabbing}
+.mission-ribbon{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;color:#113f43;background:#ffedc2;border-bottom:1px solid #c7a46e;font-size:1.04rem;font-weight:900;padding:3px 12px}
+.mission-ribbon:before{content:'✦';font-size:1.25rem;color:#b34524}
+.mission-ribbon small{color:#736039;font-size:.8rem;font-weight:700;border-right:1px solid #d8bc82;padding-right:12px}
+.status-toast,.feedback-note{grid-area:3/1;display:flex;align-items:center;justify-content:center;padding:4px 12px;text-align:center;font-size:.9rem;font-weight:700;color:#45605a;line-height:1.45;pointer-events:none}
+.status-toast{z-index:4;background:#fff1d1;color:var(--navy);animation:toastIn .18s ease-out}
+.status-toast.good{background:#d8f1da;color:#115f48}
+.status-toast.bad{background:#ffe1cf;color:#972f21}
+@keyframes toastIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.combo-badge{position:absolute;z-index:3;top:8px;left:13px;padding:4px 10px;border-radius:999px;color:#fff;background:#a33e22;font-size:.76rem;font-weight:900;pointer-events:none}
+.controls{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:6px 18px 0}
+.control-btn,.hint-btn{display:flex;justify-content:center;align-items:center;gap:10px;min-height:52px;border:1px solid #0d4748;border-radius:13px;color:#fff9e3;background:#196560;font-weight:900;font-size:1.05rem;cursor:pointer;touch-action:none;user-select:none;box-shadow:0 4px 0 #0a3f40}
+.control-btn svg{width:25px;height:25px}
+.control-btn:active,.control-btn.pressed{transform:translateY(3px);box-shadow:0 1px 0 #0a3f40;background:#0d8175}
+.hint-btn{min-width:180px;padding:6px 14px;color:#54350c;background:#ffd67b;border-color:#d8a43d;box-shadow:0 4px 0 #b27a28;font-size:.93rem}
+#hintCount{background:#fff2c6;border-radius:50%;min-width:24px}
+.control-note{display:flex;justify-content:space-between;gap:12px;margin:12px 20px 0;color:#526761;font-size:.78rem}
+#app:has(#gameScreen:not([hidden])) .footer-note{display:none}
+.result-screen{padding:clamp(20px,4vw,42px)}
+.result-head{text-align:center}
+.result-medal{
+  width:92px;height:92px;
+  display:grid;place-items:center;
+  margin:0 auto 12px;
+  border:6px solid #ffe6a7;
+  border-radius:50%;
+  color:#17213a;
+  background:var(--gold);
+  box-shadow:0 8px 25px rgba(212,157,38,.22);
+  font-size:1.5rem;
+  font-weight:900;
+}
+.result-medal.fail{color:white;background:var(--red);border-color:#ffd5d9}
+.result-head h2{margin:5px 0;font-size:clamp(1.6rem,4vw,2.5rem);color:var(--navy)}
+.result-head p{margin:4px auto 18px;max-width:650px;color:var(--muted)}
+.result-metrics{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:18px 0;
+}
+.metric{
+  padding:14px 8px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:white;
+  text-align:center;
+}
+.metric b{display:block;color:var(--cyan-dark);font-size:1.5rem}
+.metric span{color:var(--muted);font-size:.77rem}
+.breakdown{
+  margin:18px 0;
+  padding:16px;
+  border-radius:16px;
+  background:#eef3f8;
+}
+.breakdown h3,.review-box h3{margin:0 0 10px;color:var(--navy);font-size:1rem}
+.breakdown-row{
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:12px;
+  padding:8px 3px;
+  border-bottom:1px solid #d8e0e9;
+  font-size:.83rem;
+}
+.breakdown-row:last-child{border-bottom:0}
+.breakdown-row span:nth-child(2){color:var(--green);font-weight:800}
+.breakdown-row span:nth-child(3){color:var(--muted)}
+.review-box{
+  margin:15px 0;
+  padding:14px 16px;
+  border:1px solid #e0e5ed;
+  border-radius:15px;
+  background:white;
+}
+.review-box details{padding:7px 0;border-bottom:1px solid #edf0f4}
+.review-box details:last-child{border:0}
+.review-box summary{cursor:pointer;font-weight:800;font-size:.85rem}
+.review-box details p{margin:7px 0;color:#5b6579;font-size:.82rem}
+.result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+.footer-note{text-align:center;color:#687666;font-size:.79rem;padding:17px 4px 0}
+.footer-note:before,.footer-note:after{content:'✦';color:#ad8349;margin:0 10px}
+.breakdown,.rule-strip span{background:#f2ead4}
+.breakdown-row{border-color:#dacdaa}
+.metric,.review-box,.guide-card,.option-btn{border-color:#d8ceb6;background:#fffef8}
+.result-screen{max-width:940px;margin:auto}
+.modal-backdrop{
+  position:fixed;
+  z-index:50;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:18px;
+  background:rgba(5,12,27,.78);
+  backdrop-filter:blur(5px);
+  overflow-y:auto;
+}
+.modal{
+  position:relative;
+  width:min(680px,100%);
+  max-height:calc(100dvh - 36px);
+  overflow-y:auto;
+  padding:clamp(20px,4vw,32px);
+  border:1px solid #e3e7ee;
+  border-radius:22px;
+  background:var(--paper);
+  box-shadow:0 30px 90px rgba(0,0,0,.4);
+  animation:modalIn .2s ease-out;
+}
+.modal.wide{width:min(850px,100%)}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modal-close{
+  position:absolute;
+  top:12px;left:12px;
+  width:37px;height:37px;
+  border:0;border-radius:10px;
+  color:#536078;background:#e8edf3;
+  cursor:pointer;font-size:1.15rem;
+}
+.modal-kicker{color:var(--cyan-dark);font-size:.76rem;font-weight:900}
+.modal{border:2px solid #d3b678;box-shadow:0 24px 90px #041e28aa, inset 0 5px 0 #f2cc86}
+.modal-backdrop{background:#0e3438b8}
+.modal-close{background:#eee5ca;color:var(--navy)}
+.modal h2{margin:5px 0 12px 38px;color:var(--navy);font-size:clamp(1.3rem,4vw,1.9rem);line-height:1.35}
+.modal-body{color:#385652;font-size:1rem;line-height:1.85}
+.modal-kicker{padding-left:35px;color:#a24423;font-size:.88rem}
+.modal-actions .btn{margin-bottom:4px}
+.modal-body p{margin:8px 0}
+.modal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.brief-card{
+  margin:13px 0;
+  padding:12px 14px;
+  border-right:4px solid var(--cyan-dark);
+  border-radius:11px;
+  background:#eaf8f6;
+  color:#224a50;
+}
+.rule-strip{
+  display:flex;flex-wrap:wrap;gap:8px;margin:13px 0;
+}
+.rule-strip span{
+  flex:1;min-width:125px;
+  padding:8px;
+  border-radius:10px;
+  background:#eef1f6;
+  text-align:center;
+  font-size:.77rem;
+  font-weight:800;
+}
+.quiz-progress{
+  height:6px;
+  margin:10px 0 17px;
+  overflow:hidden;
+  border-radius:99px;
+  background:#e5e9f0;
+}
+.quiz-progress>div{height:100%;background:var(--purple);transition:width .25s}
+.question-text{margin:8px 0 15px;color:var(--navy);font-size:1.05rem;font-weight:900;line-height:1.7}
+.quiz-options{display:grid;gap:9px}
+.option-btn{
+  display:grid;
+  grid-template-columns:32px 1fr;
+  gap:10px;
+  align-items:center;
+  width:100%;
+  min-height:51px;
+  padding:9px 11px;
+  border:2px solid #dce2eb;
+  border-radius:12px;
+  color:#27334b;
+  background:white;
+  text-align:right;
+  cursor:pointer;
+  transition:border .15s,background .15s,transform .15s;
+}
+.option-btn:hover:not(:disabled){border-color:var(--purple);transform:translateX(-2px)}
+.option-letter{
+  width:30px;height:30px;
+  display:grid;place-items:center;
+  border-radius:9px;
+  background:#edf0f6;
+  font-weight:900;
+}
+.option-btn.correct{border-color:var(--green);background:var(--green-bg)}
+.option-btn.correct .option-letter{color:white;background:var(--green)}
+.option-btn.wrong{border-color:var(--red);background:var(--red-bg)}
+.option-btn.wrong .option-letter{color:white;background:var(--red)}
+.answer-feedback{
+  margin-top:13px;
+  padding:11px 13px;
+  border-radius:11px;
+  font-size:.85rem;
+}
+.answer-feedback.good{color:#0c624f;background:var(--green-bg)}
+.answer-feedback.bad{color:#8e2f3b;background:var(--red-bg)}
+.answer-feedback strong{display:block;margin-bottom:3px}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.guide-card{
+  padding:12px;
+  border:1px solid #dce3eb;
+  border-radius:13px;
+  background:white;
+}
+.guide-card h3{margin:0 0 5px;color:var(--navy);font-size:.94rem}
+.guide-card p{margin:0;font-size:.8rem}
+.term-list{margin:8px 0;padding:0;list-style:none}
+.term-list li{padding:7px 0;border-bottom:1px solid #e4e8ef;font-size:.82rem}
+.term-list b{color:var(--cyan-dark)}
+.success-seal{
+  display:inline-block;
+  padding:4px 11px;
+  border-radius:99px;
+  color:#0b6652;
+  background:var(--green-bg);
+  font-weight:900;
+  font-size:.8rem;
+}
+.option-btn:disabled{opacity:1}
+.option-btn:not(.wrong):not(.correct):disabled{color:#687873;background:#f4f0e4}
+.option-letter,.rule-strip span{background:#f3ecd7}
+.guide-card,.option-btn{border-color:#d8ceb6}
+@media(min-width:1000px) and (min-height:850px){body{padding-top:4vh}.topbar{margin-bottom:3vh}}
+@media(max-width:1000px){
+  body{padding:16px 20px}.start-copy{width:51%;padding:30px 24px 30px 0}.start-grid{min-height:440px}
+  .start-actions .btn{padding:10px 15px;min-height:50px;font-size:1rem}.start-actions .btn-primary{min-width:145px}
+  .travel-meta{gap:10px;font-size:.76rem}.travel-meta span+span{padding-right:10px}
+  .route{padding-inline:2%}.route li{font-size:.9rem}.noor-poster{width:64%;left:7%}
+  .mission-ribbon{font-size:.96rem}.mission-ribbon small{font-size:.73rem}
+}
+@media(max-width:760px){
+  body{padding:12px}.topbar{margin-bottom:12px}.brand{gap:7px}.brand-mark{width:42px;height:42px}.brand-title{font-size:1.15rem}.brand-subtitle{font-size:.67rem}
+  .top-actions{gap:6px}.icon-btn{width:38px;height:38px}.icon-btn svg{width:20px;height:20px}.best-score{margin:0;padding-left:8px;font-size:.72rem;gap:4px}.best-score svg{width:20px;height:20px}.best-score b{font-size:.94rem}.best-score span{display:none}
+  .screen{border-radius:20px}.start-grid{display:flex;flex-direction:column;min-height:0}.start-art{position:relative;inset:auto;order:-1;width:100%;height:clamp(215px,61vw,320px);background:#9fcfca}
+  .start-art:after,.start-copy:before{display:none}.vista{width:111%;mask-image:none}.noor-poster{height:95%;width:67%;left:14%;bottom:9.9%}
+  .start-copy{width:100%;padding:18px 20px 21px;text-align:center}.eyebrow{font-size:.79rem;gap:6px}.eyebrow:before{width:18px}
+  h1{font-size:clamp(2rem,7.9vw,2.75rem);line-height:1.25;margin:6px 0 9px}h1 span{display:inline}
+  .lead{font-size:.95rem;margin:auto;line-height:1.75}.start-actions{margin-top:16px;justify-content:center;gap:10px}.start-actions .btn{min-height:48px;font-size:.95rem;padding:9px 13px;gap:7px}.start-actions .btn-primary{min-width:138px}.btn svg{width:19px;height:19px}
+  .travel-meta{justify-content:center;margin-top:19px;gap:11px}.travel-meta span{gap:4px}.travel-meta span+span{padding-right:11px}.travel-meta svg{width:16px;height:16px}
+  .route{padding:15px 4px 12px}.route:before{top:37px;left:13%;right:13%}.route li{font-size:.75rem;line-height:1.45;gap:6px;align-content:start;padding:0 3px}.route li:not(:last-child):after{width:6px;height:6px;top:17px}.stop-icon{width:45px;height:45px;box-shadow:0 0 0 3px #fffbef}.stop-icon svg{width:29px;height:29px}.stop-icon b{width:20px;height:20px;font-size:11px;line-height:16px}
+  .footer-note{font-size:.68rem;padding-top:12px}.footer-note:before,.footer-note:after{margin:0 4px}
+  .hud{grid-template-columns:1.1fr .9fr .95fr 1.25fr;padding:6px 0 10px}.hud-stat{flex-direction:column;gap:1px;padding:0 2px}.hud-label{font-size:.67rem}.hud-value{font-size:1rem}#livesHud{font-size:1.11rem;letter-spacing:1px}.evidence-track{bottom:-5px;height:4px}
+  .canvas-shell{height:clamp(365px,calc(100dvh - 241px),680px);grid-template-rows:54px minmax(0,1fr) 57px}
+  .mission-ribbon{display:block;padding:6px 8px;font-size:.86rem;line-height:1.55}.mission-ribbon:before{display:none}.mission-ribbon small{display:block;border:0;padding:0;font-size:.71rem}
+  .combo-badge{top:auto;left:5px;bottom:61px;font-size:.65rem;padding:3px 7px}
+  .status-toast,.feedback-note{font-size:.78rem;padding:3px 8px}.controls{gap:7px;margin:5px 8px 0}.control-btn{min-height:48px;font-size:.95rem;gap:5px}.control-btn svg{width:21px;height:21px}.hint-btn{min-width:120px;gap:4px;padding:5px 8px;font-size:.77rem}#hintCount{min-width:19px}
+  .control-note{font-size:.7rem;margin:11px 8px 0;justify-content:center;text-align:center}.control-note .desktop-note{display:none}
+  .result-metrics{gap:6px}.metric{padding:10px 4px}.metric b{font-size:1.22rem}.breakdown-row{gap:7px;font-size:.75rem}
+  .modal-backdrop{padding:9px}.modal{max-height:calc(100dvh - 18px);padding:20px 16px;border-radius:17px}.modal-body{font-size:.92rem}.guide-grid{grid-template-columns:1fr}.question-text{font-size:.96rem}.option-btn{font-size:.86rem}
+}
+@media(max-width:420px){
+  body{padding:9px}.brand-mark{width:37px;height:37px}.brand-title{font-size:1.05rem}.brand-subtitle{font-size:.61rem}.icon-btn{width:35px;height:35px}.top-actions{gap:5px}
+  .start-copy{padding:16px 13px 18px}.start-actions .btn{padding:9px 11px;font-size:.9rem}.start-actions .btn-primary{min-width:126px}.lead{font-size:.9rem}.travel-meta{font-size:.71rem}
+  .route li{font-size:.68rem}.route li>span:last-child{max-width:70px}.hint-btn{min-width:102px;font-size:.7rem}.control-btn{font-size:.84rem}.control-btn svg{width:17px;height:17px}.hud-label{font-size:.59rem}
+  #app:has(#gameScreen:not([hidden])) .best-score{display:none}
+}
+@media(max-width:350px){.best-score{display:none}.travel-meta{gap:6px}.travel-meta span+span{padding-right:6px}.start-actions .btn{padding:8px;font-size:.82rem}.start-actions .btn-primary{min-width:114px}.mission-ribbon{font-size:.78rem}}
+@media(max-height:650px){
+  body:has(#gameScreen:not([hidden])){padding:5px 9px}.game-screen{padding-bottom:7px}.topbar{margin-bottom:7px}.brand-mark{width:36px;height:36px}.brand-title{font-size:1.1rem}.icon-btn{width:35px;height:35px}
+  .canvas-shell{height:clamp(305px,calc(100dvh - 200px),480px)}.control-note{margin-top:8px}.control-btn{min-height:41px}.hud{padding:5px 0 8px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #app:has(#gameScreen:not([hidden])) .topbar{position:absolute;z-index:6;left:15px;top:7px;margin:0}
+  #app:has(#gameScreen:not([hidden])) .brand,#app:has(#gameScreen:not([hidden])) .best-score,.control-note{display:none}
+  .game-screen{border-radius:12px}.game-screen .hud{padding:4px 130px 6px 4px;direction:ltr;min-height:41px}.hud-stat{direction:rtl;flex-direction:row;gap:5px;padding:0 4px}.hud-label{font-size:.66rem}.hud-value,#livesHud{font-size:.96rem}.evidence-track{bottom:-2px}
+  .canvas-shell{height:calc(100dvh - 110px);min-height:214px;grid-template-rows:32px minmax(0,1fr) 31px}.mission-ribbon{display:flex;font-size:.8rem;line-height:1.2}.mission-ribbon small,.combo-badge{display:none}.status-toast,.feedback-note{font-size:.73rem;padding:1px 4px;line-height:1.2}.controls{margin:3px 10px 0}.control-btn,.hint-btn{min-height:37px;padding:2px 10px}.icon-btn{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+@media print{
+  body{background:white;padding:0}
+  .topbar,.footer-note,.result-actions{display:none!important}
+  .screen{box-shadow:none;border:0}
+  .result-screen{padding:10px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 60 60" fill="none">
+          <path d="M25 1h10l1 6 6 2 5-4 8 8-4 5 2 6 6 1v10l-6 1-2 6 4 5-8 8-5-4-6 2-1 6H25l-1-6-6-2-5 4-8-8 4-5-2-6-6-1V25l6-1 2-6-4-5 8-8 5 4 6-2z" fill="#12474a"/>
+          <circle cx="30" cy="30" r="21" fill="#e8a94a"/><circle cx="30" cy="30" r="17.5" fill="#fff4d3" stroke="#173e41" stroke-width="2"/>
+          <path d="M30 15v3m0 24v3M15 30h3m24 0h3M30 21v9l8 5" stroke="#12474a" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="30" r="3.3" fill="#bf4928"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">مرصد 1900</div>
+        <div class="brand-subtitle">التاريخ · الثالثة إعدادي · المقرر المغربي</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="best-score" title="أفضل نتيجة محفوظة"><svg viewBox="0 0 28 28" fill="none" stroke="#96601d" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H3v3q0 7 9 7m8-10h5v3q0 7-9 7M14 18v5m-6 2h12"/><path d="M7 3h14v6q0 9-7 10-7-1-7-10Z" fill="#ffc65b"/><path d="m14 6 1.3 2.8 3 .4-2.2 2.1.6 3-2.7-1.5-2.7 1.5.6-3-2.2-2.1 3-.4Z" fill="#fff2bc" stroke="none"/></svg><span>أفضل نتيجة</span><b id="bestStart">0</b></div>
+      <button id="guideBtn" class="icon-btn" title="الدرس المختصر" aria-label="فتح الدرس المختصر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 8a4 4 0 1 1 6 3.5c-2 1.2-2 1.7-2 3.3"/><circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none"/></svg></button>
+      <button id="pauseBtn" class="icon-btn" title="إيقاف مؤقت" aria-label="إيقاف اللعبة مؤقتا" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button>
+      <button id="soundBtn" class="icon-btn" title="الصوت" aria-label="كتم الصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="startScreen" class="screen start-screen">
+      <div class="start-grid">
+        <div class="start-copy">
+          <div class="eyebrow">القرن 19 ومطلع القرن 20</div>
+          <h1>أصلح أرشيف <span>العالم الرأسمالي</span></h1>
+          <p class="lead">حرّك مركبة <b>«نور»</b> لالتقاط أدلة التحولات الكبرى وتجنّب البطاقات الدخيلة، ثم أجب عن أسئلة كل محطة والاختبار الختامي.</p>
+          <div class="start-actions">
+            <button id="startBtn" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4.5c0-2 1.7-2.8 3.3-1.9l12 7.5q2.3 1.9 0 3.8l-12 7.5C6.7 22.3 5 21.5 5 19.5Z"/></svg>ابدأ المهمة</button>
+            <button id="startGuideBtn" class="btn btn-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/><path d="M5 9h4m6 0h4M5 13h4m6 0h4"/></svg>الدرس المختصر</button>
+          </div>
+          <div class="travel-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>4 محطات</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M8 2h8v5H8Zm0 12 3 3 5-6"/></svg>15 سؤالًا</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>نحو 10 دقائق</span>
+          </div>
+        </div>
+        <div class="start-art" role="img" aria-label="نور، روبوت الأرشيف، يحمل ملفًا على سكة حديدية أمام المصانع والقطار البخاري">
+          <svg class="vista" viewBox="0 0 800 560" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="day" x2="0" y2="1"><stop stop-color="#75bebc"/><stop offset=".53" stop-color="#fee2a8"/><stop offset="1" stop-color="#f4ab63"/></linearGradient>
+              <linearGradient id="sunrise" x2="0" y2="1"><stop stop-color="#fff4af"/><stop offset="1" stop-color="#ffad44"/></linearGradient>
+              <pattern id="millPanes" width="28" height="34" patternUnits="userSpaceOnUse"><path d="M4 27V11a8 8 0 0 1 16 0v16Z" fill="#edb568"/><path d="M12 3v24M4 15h16" stroke="#396766" stroke-width="3"/></pattern>
+              <pattern id="railTies" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M7 0h32L25 50h-32Z" fill="#955735"/><path d="M7 0h5L-2 50h-5Z" fill="#daa061"/></pattern>
+              <g id="swallow" fill="none" stroke="#21565a" stroke-width="3.2" stroke-linecap="round"><path d="M0 4q11-5 18 7Q25-2 38 0"/></g>
+              <g id="stack"><path d="M-20 145-13 0h26l7 145Z" fill="#964e36"/><path d="M-13 0h10l-1 145h-16Z" fill="#d68148"/><path d="M-15 23h30m-31 25h32m-33 25h34" stroke="#f4be79" stroke-width="8"/><path d="M-18 0h36v10h-36Z" fill="#294f4f"/></g>
+              <g id="arch"><path d="M0 68V0h104v68H89V44a37 37 0 0 0-74 0v24Z" fill="#3d6662"/><path d="M10 68V44a42 42 0 0 1 84 0v24" fill="none" stroke="#19484b" stroke-width="6"/></g>
+            </defs>
+            <path fill="url(#day)" d="M0 0h800v560H0z"/>
+            <circle cx="294" cy="222" r="208" fill="none" stroke="#fff4bb" stroke-width="1.5" opacity=".65"/><circle cx="294" cy="222" r="192" fill="none" stroke="#fff4bb" stroke-width="3" opacity=".65"/>
+            <circle cx="294" cy="222" r="178" fill="url(#sunrise)"/>
+            <g fill="#fff5d5"><path d="M0 64q24-20 48 4 18-32 51-18 20 8 24 26 29-8 46 15h55q15 0 15 7H0Z"/><path d="M438 99q12-16 33-11 6-35 43-31 22-31 53-16 16 8 19 24 40-7 55 23h61v16H408q3-5 30-5Z"/><path d="M0 163h92q7-15 26-12 14-31 43-17 13 6 18 18 20-5 30 11h82v8H0Z" opacity=".8"/></g>
+            <path d="M12 108h118m14 0h22m260 9h77m10 0h42M19 182h90m322-36h90m19 0h63" stroke="#fff6d4" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <use href="#swallow" x="49" y="31"/><use href="#swallow" transform="translate(114 20) scale(.65)"/><use href="#swallow" transform="translate(440 39) scale(.85)"/><use href="#swallow" transform="translate(480 22) scale(.52)"/>
+            <g opacity=".6" fill="#8f9a7b"><path d="M0 307Q85 229 202 266T415 249Q545 180 800 254v161H0Z"/><path d="M0 265h21v-35h24v55h45v-22h39v23h22v-66h15v55h43v-29h48v46h47v-37h28v-35h14v33h67v-38h28v60h30v-40h46v-22h14v52h61v-48h34v-17h7v67h44v-37h48v190H0Z"/></g>
+            <g fill="#fff0cf" opacity=".88"><path d="M55 177q-20-10-8-25-16-8-12-24-25 7-35-10v-18q26-10 41 13 23-4 28 13 19-5 24 13 3 15-18 21 7 17-20 17Z"/><path d="M520 205q-21-16-4-31 12-9 30-3 5-18 24-17 14-29 47-15 12-13 32-8 17 5 19 20h61q7 0 9 9H618q-5 13-31 11-5 14-27 11-12 24-40 23Z"/></g>
+            <use href="#stack" transform="translate(58 166) scale(1.05)"/><use href="#stack" transform="translate(124 218) scale(.72)"/><use href="#stack" transform="translate(521 198) scale(.9)"/><use href="#stack" transform="translate(569 239) scale(.66)"/>
+            <path d="M0 256h93v46l55-33v33l55-33v119H0Zm405 53 53-30v30l55-30v30l55-30v30l55-30v113H405Z" fill="#326665"/>
+            <path d="M0 256h93m0 46 55-33v33l55-33m202 40 53-30v30l55-30v30l55-30v30l55-30" fill="none" stroke="#17474b" stroke-width="8"/>
+            <path d="M0 276h77v101H0Zm104 41h99v60h-99Zm314 5h202v56H418Z" fill="url(#millPanes)"/>
+            <path d="M0 377h800v96H0Z" fill="#e69c58"/>
+            <g transform="translate(0 393)"><use href="#arch"/><use href="#arch" x="104"/><use href="#arch" x="208"/><use href="#arch" x="312"/><use href="#arch" x="416"/><use href="#arch" x="520"/><use href="#arch" x="624"/><use href="#arch" x="728"/></g>
+            <path d="M0 386h800v12H0Z" fill="#1f4b4b"/><path d="M0 384h800" stroke="#ffcd76" stroke-width="4"/>
+            <g transform="translate(478 337)" fill="#173f44"><path d="M0 35h170v8H0Zm6-21h51v22H6Zm8-13h13l-3 17h-7ZM47 0h37v38H47ZM43-3h45v6H43Zm47 10h80v29H90Z"/><path d="M55 7h19v13H55Zm42 6h14v12H97Zm21 0h14v12h-14Zm21 0h14v12h-14Z" fill="#ffd786"/><path d="M18 37h63" stroke="#d47239" stroke-width="5"/><g stroke="#e9b76a" stroke-width="2"><circle cx="19" cy="41" r="7"/><circle cx="43" cy="39" r="9"/><circle cx="67" cy="39" r="9"/><circle cx="105" cy="42" r="6"/><circle cx="150" cy="42" r="6"/></g><path d="M19-5q-11-9-2-17 4-4 11-2 8-18 22-6 18-21 36-8 21-19 39-9 13-5 30 8H99q-6 16-31 13-3 11-20 10Q41-1 19-5Z" fill="#fff0cd"/></g>
+            <path d="M0 418q22-22 53 1 8-25 39-12 16 4 18 23 40-23 68 8 32-22 59 0 46-16 84 5 45-36 92-3 22-15 45 4 12-19 38-17 18-24 49-4 25-26 55 3 26-35 70-5 41-22 82 9v86H0Z" fill="#255b56"/>
+            <path d="M0 445q23-20 57 5 20-12 44 8 49-14 86 9 115-12 182-6 18-21 58-11 21-23 64-2 26-23 55 0 41-21 72 1 52-24 96 0v58H0Z" fill="#163f43"/>
+            <path d="M0 501h800v59H0Z" fill="#193a3b"/><path d="M0 510h800v46H0Z" fill="url(#railTies)"/><path d="M0 501h800M0 544h800" stroke="#132e34" stroke-width="14"/><path d="M0 497h800M0 540h800" stroke="#f5b961" stroke-width="5"/><path d="M0 505h800M0 548h800" stroke="#50706a" stroke-width="4"/>
+            <g fill="#fff5cb" class="spark"><path d="m196 53 4 12 12 4-12 4-4 12-4-12-12-4 12-4ZM480 135l3 11 11 3-11 4-3 11-4-11-10-4 10-3Z"/></g>
+          </svg>
+          <svg class="noor-poster" viewBox="0 0 430 430" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="enamel" x2=".25" y2="1"><stop stop-color="#9bf1d3"/><stop offset=".38" stop-color="#39c8af"/><stop offset=".8" stop-color="#128a82"/><stop offset="1" stop-color="#0b605f"/></linearGradient>
+              <linearGradient id="brass" x2=".15" y2="1"><stop stop-color="#ffed9d"/><stop offset=".5" stop-color="#ffbe4f"/><stop offset="1" stop-color="#c46b27"/></linearGradient>
+              <linearGradient id="visor" x2=".2" y2="1"><stop stop-color="#245961"/><stop offset=".56" stop-color="#10343e"/><stop offset="1" stop-color="#082831"/></linearGradient>
+              <g id="wheel" stroke="#103a3e" stroke-width="6"><circle r="39" fill="#0b3038"/><circle r="30" fill="#bd6c32" stroke="#ffcc65" stroke-width="5"/><g stroke="#f3ad4e" stroke-width="7"><path d="M0-27v54M-27 0h54M-19-19l38 38M19-19l-38 38"/></g><circle r="12" fill="#ffe398"/><circle r="4" fill="#206b66" stroke="none"/></g>
+            </defs>
+            <ellipse cx="222" cy="414" rx="175" ry="13" fill="#0a2c32" opacity=".4"/>
+            <g stroke="#103a3e" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+              <path d="M152 224Q91 194 15 242l39 8-25 32q58-28 125-8Z" fill="#cb4529"/><path d="M145 235Q84 215 41 240" stroke="#ff9260" stroke-width="5" fill="none"/>
+              <path d="M104 270q2-38 55-45h132q55 8 57 50l14 76H78Z" fill="url(#enamel)"/>
+              <path d="M91 297q-34 17-38 60l30 12h277l17-28-26-39-20 37H104Z" fill="#124b50"/>
+              <rect x="55" y="343" width="325" height="37" rx="16" fill="url(#brass)"/><path d="M72 351h288" stroke="#ffe79b" stroke-width="4"/>
+              <g transform="translate(120 383)"><g class="gear-slow"><use href="#wheel"/></g></g><g transform="translate(310 383)"><g class="gear-fast"><use href="#wheel"/></g></g>
+              <path d="M120 384H310" stroke="#0d3339" stroke-width="17"/><path d="M120 382H310" stroke="#ecad55" stroke-width="8"/>
+              <circle cx="120" cy="382" r="7" fill="#fff0ae" stroke-width="3"/><circle cx="310" cy="382" r="7" fill="#fff0ae" stroke-width="3"/>
+              <g class="train-float">
+                <path d="M143 208q85 20 156-3l10 32q-84 34-179 1Z" fill="#d64e2d"/><path d="M145 226q75 20 150-3" fill="none" stroke="#ff9061" stroke-width="5"/>
+                <g transform="rotate(-6 222 146)">
+                  <rect x="78" y="114" width="56" height="80" rx="23" fill="url(#brass)"/><rect x="71" y="130" width="26" height="48" rx="12" fill="#ce582c"/>
+                  <rect x="311" y="111" width="54" height="78" rx="22" fill="url(#brass)"/><rect x="349" y="123" width="25" height="49" rx="12" fill="#c9562c"/>
+                  <rect x="101" y="61" width="242" height="165" rx="68" fill="url(#enamel)"/>
+                  <path d="M116 147q-5-44 39-57" fill="none" stroke="#b8f8dc" stroke-width="8"/>
+                  <rect x="128" y="97" width="199" height="113" rx="49" fill="url(#brass)" stroke-width="5"/>
+                  <rect x="137" y="105" width="181" height="96" rx="42" fill="url(#visor)" stroke-width="3"/>
+                  <path d="M155 140q7-22 34-22h75" fill="none" stroke="#508084" stroke-width="5"/>
+                  <g fill="#fff1a5" stroke="none"><rect x="179" y="130" width="22" height="38" rx="11"/><rect x="263" y="130" width="22" height="38" rx="11"/></g>
+                  <path d="M215 172q16 17 32 0" fill="none" stroke="#fff1a5" stroke-width="6"/>
+                  <path d="M165 170h10m112 0h10" stroke="#f38651" stroke-width="5"/>
+                  <path d="M118 94 87 62q-13-20 14-31 104-43 222-9 35 11 20 35l-23 35Z" fill="#175e60"/>
+                  <path d="M102 49q99-41 219-12" fill="none" stroke="#428c80" stroke-width="7"/>
+                  <path d="M112 74q100-20 214-6l-5 26H118Z" fill="url(#brass)"/>
+                  <path d="M108 92q109-16 233-1 12 2 4 11-73 19-225 7-17-4-12-17Z" fill="#103d43"/>
+                  <path d="M127 98q98-11 199 0" stroke="#3c7d76" stroke-width="4" fill="none"/>
+                  <circle cx="223" cy="57" r="35" fill="url(#brass)" stroke-width="5"/><circle cx="223" cy="57" r="26" fill="#fff3c8" stroke-width="3"/>
+                  <path d="M223 36v4m0 34v4m-21-21h4m34 0h4m-21-12v12l11 6" fill="none" stroke-width="4"/><circle cx="223" cy="57" r="4" fill="#ce4626" stroke="none"/>
+                </g>
+                <path d="M132 260q-49-15-61 23t47 48" fill="none" stroke-width="45"/><path d="M132 260q-49-15-61 23t47 48" fill="none" stroke="#248b81" stroke-width="32"/>
+                <path d="M330 253q42-8 49 27t-32 42" fill="none" stroke-width="42"/><path d="M330 253q42-8 49 27t-32 42" fill="none" stroke="#268d82" stroke-width="29"/>
+                <g transform="rotate(5 249 295)">
+                  <path d="M144 249h69l16 15h119v86H144Z" fill="#d78d31" stroke-width="5"/>
+                  <path d="M166 235h124l24 23v75H166Z" fill="#fff6d9" stroke-width="4"/><path d="M290 235v24h24" fill="#e5c58c" stroke-width="3"/>
+                  <path d="M184 252h73m-73 13h93m-93 13h57" stroke="#9f9070" stroke-width="4"/>
+                  <path d="M137 279h216l-10 74H147Z" fill="url(#brass)" stroke-width="5"/><path d="M151 289h186" stroke="#ffeb9b" stroke-width="5"/>
+                  <path d="m281 321-6 34 13-9 9 11 4-36" fill="#a63824" stroke-width="3"/><circle cx="290" cy="313" r="21" fill="#d94e2c" stroke-width="4"/><path d="m290 299 4 9 10 1-8 7 2 10-8-5-9 5 2-10-7-7 10-1Z" fill="#ffe48c" stroke="none"/>
+                  <rect x="175" y="300" width="72" height="31" rx="8" fill="#fff5d7" stroke="#b77731" stroke-width="2"/><text x="211" y="322" fill="#123e43" stroke="none" text-anchor="middle" font-size="22" font-family="Tahoma,Arial" font-weight="bold">نور</text>
+                </g>
+                <g fill="url(#brass)" stroke-width="5"><rect x="100" y="281" width="53" height="59" rx="19" transform="rotate(-16 126 310)"/><rect x="331" y="277" width="50" height="59" rx="18" transform="rotate(12 356 306)"/></g>
+                <path d="m112 302 26-7m-22 21 26-7m198-15 28 6m-31 8 28 6" fill="none" stroke="#9c542a" stroke-width="4"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <ol class="route" aria-label="محطات الرحلة">
+        <li style="--stop:#c6e6d8;--edge:#438c7c"><span class="stop-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 33V14h14v10h16l4 9H6Z" fill="#25867a"/><path d="M4 13h18M28 24V13h7v11M26 13h11M5 34h37"/><path d="M10 18h6v8h-6z" fill="#fff2bb"/><circle cx="14" cy="36" r="5" fill="#efb65a"/><circle cx="33" cy="36" r="5" fill="#efb65a"/><path d="M30 8q-2-4-7-2"/></svg><b>1</b></span><span>البخار والتصنيع</span></li>
+        <li style="--stop:#ffedb2;--edge:#d7a343"><span class="stop-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 32c0-6-7-7-7-15a13 13 0 1 1 26 0c0 8-7 9-7 15Z" fill="#ffbe42"/><path d="M18 36h12m-10 4h8m-6 3h4M24 31V21l-5-5m5 5 5-5M5 10l-3-2m41 2 3-2M5 23l-3 1m41-1 3 1"/></svg><b>2</b></span><span>الكهرباء والاحتكار</span></li>
+        <li style="--stop:#ffe0c4;--edge:#d48050"><span class="stop-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 40V19h12v21m0 0V8h14v32m0 0V16h10v24Z" fill="#e38b59"/><path d="M4 40h40M11 25h2m-2 6h2m10-17h4m-4 6h4m-4 6h4m-4 14v-8h4v8m10-18h1m-1 6h1M16 8h18"/></svg><b>3</b></span><span>المدينة والمجتمع العمالي</span></li>
+        <li style="--stop:#d6e7e8;--edge:#67979c"><span class="stop-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#77bcb8"/><ellipse cx="24" cy="24" rx="8" ry="17"/><path d="M7 24h34M11 14q13 6 26 0M11 34q13-6 26 0M24 7v34"/></svg><b>4</b></span><span>التوسع الاستعماري</span></li>
+      </ol>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen" hidden>
+      <div class="hud" aria-label="معلومات اللعبة">
+        <div class="hud-stat">
+          <span class="hud-label">المحطة</span>
+          <span id="stageHud" class="hud-value">1 / 4</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">النقاط</span>
+          <span id="scoreHud" class="hud-value">0</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">الطاقة</span>
+          <span id="livesHud" class="hud-value" aria-label="3 محاولات">♥♥♥</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">الوقت • الأدلة <span id="evidenceHud">0/4</span></span>
+          <span id="timeHud" class="hud-value">45 ث</span>
+          <div class="evidence-track"><div id="evidenceFill" class="evidence-fill"></div></div>
+        </div>
+      </div>
+
+      <div id="canvasShell" class="canvas-shell">
+        <canvas id="gameCanvas" role="img" aria-label="منطقة اللعب: حرك مركبة نور يمينا ويسارا لالتقاط بطاقات الأدلة">
+          متصفحك لا يدعم لوحة الرسم. يمكنك مواصلة مراجعة الدرس المختصر.
+        </canvas>
+        <div id="missionPrompt" class="mission-ribbon">التقط بطاقات المهمة</div>
+        <div id="comboBadge" class="combo-badge" hidden>سلسلة ×2</div>
+        <div class="feedback-note">التقط البطاقات المناسبة فقط واترك البطاقات الدخيلة تمرّ.</div>
+        <div id="statusToast" class="status-toast" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <div class="controls" aria-label="أدوات التحكم">
+        <button id="rightBtn" class="control-btn" aria-label="التحرك إلى اليمين"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>يمين</button>
+        <button id="hintBtn" class="hint-btn" title="تضيء البطاقات الصحيحة مؤقتا مقابل 25 نقطة">✦ كاشف الأدلة <span id="hintCount">1</span></button>
+        <button id="leftBtn" class="control-btn" aria-label="التحرك إلى اليسار">يسار<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+      </div>
+      <div class="control-note">
+        <span>اسحب «نور» أو اضغط مطوّلًا على زر الاتجاه</span>
+        <span class="desktop-note">الحركة: ← →　·　الكاشف: <bdi>H</bdi>　·　التوقف والاستئناف: <bdi>P</bdi></span>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen" hidden></section>
+  </main>
+
+  <div class="footer-note">التحولات الكبرى للعالم الرأسمالي وانعكاساتها خلال القرن 19 ومطلع القرن 20</div>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop" hidden>
+  <section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button id="modalClose" class="modal-close" aria-label="إغلاق" hidden>×</button>
+    <div id="modalKicker" class="modal-kicker"></div>
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody" class="modal-body"></div>
+    <div id="modalActions" class="modal-actions"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+const $ = id => document.getElementById(id);
+const startScreen = $("startScreen");
+const gameScreen = $("gameScreen");
+const resultScreen = $("resultScreen");
+const canvas = $("gameCanvas");
+const ctx = canvas.getContext("2d");
+const modalBackdrop = $("modalBackdrop");
+const modal = $("modal");
+const modalClose = $("modalClose");
+const modalKicker = $("modalKicker");
+const modalTitle = $("modalTitle");
+const modalBody = $("modalBody");
+const modalActions = $("modalActions");
+const pauseBtn = $("pauseBtn");
+const hintBtn = $("hintBtn");
+const statusToast = $("statusToast");
+
+const stages = [
+  {
+    title:"محطة البخار والتصنيع",
+    period:"نهاية القرن 18 – منتصف القرن 19",
+    prompt:"التقط مظاهر الثورة الصناعية الأولى",
+    goal:4,
+    time:48,
+    brief:"انطلقت الثورة الصناعية الأولى من إنجلترا، مستفيدة من الفحم وخام الحديد والرساميل والأسواق. أحدث المحرك البخاري تحولا في النسيج والنقل، وانتظم الإنتاج داخل المصانع.",
+    memory:"تذكّر: فحم + بخار + نسيج آلي + سكك حديدية.",
+    facts:[
+      {text:"المحرك البخاري",ok:true,why:"وفر طاقة لتحريك الآلات والقطارات والسفن."},
+      {text:"الفحم الحجري",ok:true,why:"كان المصدر الأساسي للطاقة في الثورة الصناعية الأولى."},
+      {text:"النسيج الآلي",ok:true,why:"كان النسيج من أوائل القطاعات التي عرفت الميكنة."},
+      {text:"السكك الحديدية",ok:true,why:"سهّلت نقل المواد والسلع وربط الأسواق."},
+      {text:"نظام المصنع",ok:true,why:"تجمع العمال والآلات في مكان واحد وارتفع الإنتاج."}
+    ],
+    decoys:[
+      {text:"الكهرباء",ok:false,why:"الكهرباء من أبرز طاقات الثورة الصناعية الثانية."},
+      {text:"البترول",ok:false,why:"برز البترول كمصدر طاقة خلال الثورة الصناعية الثانية."},
+      {text:"السيارة",ok:false,why:"انتشرت السيارة مع محرك الاحتراق الداخلي في أواخر القرن 19."},
+      {text:"التروستات",ok:false,why:"التروستات من مظاهر التركيز الرأسمالي في المرحلة الثانية."},
+      {text:"الصناعة الكيميائية",ok:false,why:"ازدهرت الصناعة الكيميائية خاصة خلال الثورة الصناعية الثانية."}
+    ],
+    quiz:[
+      {
+        q:"ما العامل الذي ساعد على انطلاق الثورة الصناعية الأولى بإنجلترا؟",
+        options:["وفرة الفحم وخام الحديد وتوفر الرساميل والأسواق","ندرة الموارد وغياب طرق النقل","منع الاستثمار الخاص","اعتماد اقتصادها على الرعي فقط"],
+        answer:0,
+        why:"جمعت إنجلترا بين الموارد الطبيعية والرساميل والتجارة والأسواق والابتكار التقني."
+      },
+      {
+        q:"أي مجموعة ترتبط أساسا بالثورة الصناعية الأولى؟",
+        options:["الكهرباء والبترول","الفحم والمحرك البخاري والنسيج","الكيمياء والسيارة","الفولاذ والهاتف"],
+        answer:1,
+        why:"اعتمدت المرحلة الأولى خاصة على الفحم والبخار، وبرز فيها النسيج والحديد والنقل بالسكك الحديدية."
+      }
+    ]
+  },
+  {
+    title:"محطة الكهرباء والاحتكار",
+    period:"حوالي 1870 – 1914",
+    prompt:"التقط ملامح الثورة الثانية والتركيز الرأسمالي",
+    goal:5,
+    time:54,
+    brief:"اتسعت الثورة الصناعية الثانية لتشمل الكهرباء والبترول والصلب والكيمياء، وبرزت الولايات المتحدة وألمانيا. أدى تضخم المؤسسات ودور البنوك والبورصة إلى اندماج المقاولات وتكوين احتكارات.",
+    memory:"الكارتل اتفاق بين شركات مستقلة؛ التروست اندماج تحت إدارة موحدة.",
+    facts:[
+      {text:"الكهرباء",ok:true,why:"أصبحت طاقة أساسية للصناعة والإنارة والنقل والاتصال."},
+      {text:"البترول",ok:true,why:"ارتبط بمحرك الاحتراق الداخلي ووسائل النقل الجديدة."},
+      {text:"الصلب",ok:true,why:"استعمل في الآلات والجسور والسفن والبناء."},
+      {text:"الكيمياء",ok:true,why:"ساهمت في إنتاج الأسمدة والأصباغ والأدوية ومواد جديدة."},
+      {text:"الكارتلات والتروستات",ok:true,why:"هما شكلان من أشكال الاحتكار والتركيز الرأسمالي."},
+      {text:"البنوك والبورصة",ok:true,why:"ساهمت في تعبئة الرساميل وتمويل المؤسسات ودعم توسعها."}
+    ],
+    decoys:[
+      {text:"المحرك البخاري",ok:false,why:"يرتبط أساسا بالثورة الصناعية الأولى، وإن استمر استعماله لاحقا."},
+      {text:"النسيج اليدوي وحده",ok:false,why:"التحول الثاني ارتبط بتقنيات وصناعات وطاقات جديدة."},
+      {text:"اختفاء الاحتكارات",ok:false,why:"الذي حدث هو تقوية الاحتكارات لا اختفاؤها."},
+      {text:"تراجع دور البنوك",ok:false,why:"ازداد دور البنوك في التمويل والاستثمار والتركيز الرأسمالي."},
+      {text:"إلغاء البورصة",ok:false,why:"ساهمت البورصة في تداول أسهم الشركات وتعبئة الرساميل."}
+    ],
+    quiz:[
+      {
+        q:"أي مظهر يميز الثورة الصناعية الثانية؟",
+        options:["الاعتماد على الكهرباء والبترول والكيمياء","اقتصار الإنتاج على المشاغل اليدوية","اختفاء وسائل النقل","تراجع دور العلوم في الصناعة"],
+        answer:0,
+        why:"شهدت المرحلة الثانية طاقات وصناعات جديدة وارتباطا أقوى بين البحث العلمي والإنتاج."
+      },
+      {
+        q:"اتفقت شركات مستقلة على تحديد الأسعار وحصص الإنتاج. ما هذا الشكل الاحتكاري؟",
+        options:["تعاونية عمالية","كارتل","نقابة","ورشة يدوية"],
+        answer:1,
+        why:"الكارتل اتفاق بين مؤسسات تحتفظ باستقلالها، أما التروست فيقوم على الاندماج تحت إدارة موحدة."
+      }
+    ]
+  },
+  {
+    title:"محطة المدينة والمجتمع العمالي",
+    period:"القرن 19 ومطلع القرن 20",
+    prompt:"التقط انعكاسات التصنيع والاستجابات العمالية",
+    goal:4,
+    time:50,
+    brief:"أدى التصنيع إلى نمو المدن والتحضر، وإلى بروز برجوازية مالكة لوسائل الإنتاج وبروليتاريا تعمل بالأجر. ومع طول ساعات العمل وصعوبة الشروط، نظم العمال النقابات والإضرابات، وتحققت مطالب اجتماعية تدريجية.",
+    memory:"التحضر نمو سكان المدن؛ النقابات تنظيمات للدفاع عن حقوق العمال.",
+    facts:[
+      {text:"نمو المدن",ok:true,why:"جذبت المصانع السكان من الريف فتسارع التحضر."},
+      {text:"العمل بالأجر",ok:true,why:"بيع مجهود العمل مقابل أجر من سمات المجتمع الصناعي."},
+      {text:"بروز البروليتاريا",ok:true,why:"هي الطبقة العاملة التي لا تملك وسائل الإنتاج."},
+      {text:"النقابات العمالية",ok:true,why:"نظمت الدفاع الجماعي عن الأجور وشروط العمل."},
+      {text:"الإضرابات والمطالب",ok:true,why:"استعملها العمال للمطالبة بتحسين الأجور وتقليص ساعات العمل."},
+      {text:"قوانين اجتماعية",ok:true,why:"ساهمت الضغوط العمالية في صدور تشريعات لحماية العمال تدريجيا."}
+    ],
+    decoys:[
+      {text:"اختفاء الطبقة العاملة",ok:false,why:"التصنيع أدى إلى نمو الطبقة العاملة لا إلى اختفائها."},
+      {text:"تراجع سكان المدن",ok:false,why:"شهدت المدن الصناعية نموا سكانيا سريعا."},
+      {text:"إلغاء العمل بالأجر",ok:false,why:"اتسع العمل بالأجر مع انتشار المصانع."},
+      {text:"غياب الصراع الاجتماعي",ok:false,why:"أدت شروط العمل والتفاوت إلى صراعات ومطالب اجتماعية."},
+      {text:"القضاء على التفاوت",ok:false,why:"ازداد التفاوت بين أصحاب الرساميل وفئات واسعة من العمال."}
+    ],
+    quiz:[
+      {
+        q:"من هم البروليتاريا في المجتمع الصناعي؟",
+        options:["عمال يبيعون مجهودهم بأجر ولا يملكون وسائل الإنتاج","ملاك المصانع والبنوك","تجار المواد الأولية فقط","أصحاب الأراضي الزراعية وحدهم"],
+        answer:0,
+        why:"البروليتاريا هي الطبقة العاملة الأجيرة، بينما تملك البرجوازية الرساميل ووسائل الإنتاج."
+      },
+      {
+        q:"لماذا أسس العمال النقابات وخاضوا الإضرابات؟",
+        options:["لتحسين الأجور وتقليص ساعات العمل والدفاع عن حقوقهم","لمنع استعمال الآلات في كل القطاعات","لإلغاء المدن الصناعية","لتكوين احتكارات رأسمالية"],
+        answer:0,
+        why:"كانت الحركة العمالية استجابة لظروف العمل القاسية ووسيلة لتحقيق مطالب اجتماعية."
+      }
+    ]
+  },
+  {
+    title:"محطة التوسع الاستعماري",
+    period:"أواخر القرن 19 – مطلع القرن 20",
+    prompt:"التقط دوافع التوسع الاستعماري",
+    goal:4,
+    time:52,
+    brief:"ارتبطت الإمبريالية بتحول الرأسمالية الصناعية والمالية. دفع البحث عن المواد الأولية والأسواق ومجالات توظيف الرساميل والمواقع الاستراتيجية الدول الصناعية إلى التنافس الاستعماري، خصوصا بإفريقيا وآسيا.",
+    memory:"مؤتمر برلين 1884–1885 نظّم التنافس على اقتسام إفريقيا، وفُرضت الحماية على المغرب سنة 1912.",
+    facts:[
+      {text:"البحث عن المواد الأولية",ok:true,why:"احتاجت الصناعات إلى المعادن والقطن والمطاط وغيرها."},
+      {text:"فتح أسواق للمنتوجات",ok:true,why:"سعت الدول الصناعية إلى تصريف فائض إنتاجها."},
+      {text:"توظيف الرساميل",ok:true,why:"بحث أصحاب الرساميل عن مجالات استثمار مربحة خارج أوروبا."},
+      {text:"السيطرة على المواقع الاستراتيجية",ok:true,why:"كانت المضائق والموانئ وطرق المواصلات محل تنافس."},
+      {text:"التنافس على النفوذ",ok:true,why:"اتخذ التوسع أيضا بعدا سياسيا وعسكريا بين القوى الأوروبية."}
+    ],
+    decoys:[
+      {text:"تصفية الصناعة الأوروبية",ok:false,why:"ارتبط التوسع الاستعماري بتطور الصناعة الأوروبية لا بتصفيتها."},
+      {text:"إغلاق الأسواق",ok:false,why:"كانت الدول الصناعية تبحث عن أسواق جديدة لا عن إغلاقها."},
+      {text:"التخلي عن المواد الأولية",ok:false,why:"كانت المواد الأولية من الدوافع الاقتصادية الأساسية."},
+      {text:"إلغاء التنافس الدولي",ok:false,why:"اشتد التنافس بين الدول الاستعمارية على المستعمرات والنفوذ."},
+      {text:"احترام سيادة الشعوب",ok:false,why:"قام الاستعمار على إخضاع الشعوب، وقد قاومت الهيمنة بأشكال متعددة."}
+    ],
+    quiz:[
+      {
+        q:"كيف ساهم تطور الصناعة في التوسع الاستعماري؟",
+        options:["زاد الطلب على المواد الأولية والأسواق ومجالات الاستثمار","أدى إلى تخلي الدول عن أساطيلها","قلل التنافس بين الدول الأوروبية","ألغى الحاجة إلى طرق المواصلات"],
+        answer:0,
+        why:"وفّرت المستعمرات للقوى الصناعية مواد وأسواقا ومجالات لتوظيف الرساميل، مع أهداف سياسية واستراتيجية."
+      },
+      {
+        q:"ما دلالة مؤتمر برلين 1884–1885؟",
+        options:["وضع قواعد للتنافس الأوروبي على اقتسام إفريقيا","أعلن استقلال جميع المستعمرات","أسس أول نقابة عمالية","أطلق المحرك البخاري"],
+        answer:0,
+        why:"سعى المؤتمر إلى تنظيم التنافس الاستعماري الأوروبي في إفريقيا دون مراعاة إرادة شعوبها."
+      },
+      {
+        q:"أي حدث يرتبط بالمغرب سنة 1912 في سياق التوسع الاستعماري؟",
+        options:["فرض نظام الحماية","تنظيم مؤتمر برلين","بداية الثورة الصناعية الأولى","تأسيس أول تروست"],
+        answer:0,
+        why:"فُرضت الحماية على المغرب بمعاهدة فاس سنة 1912، في سياق التنافس الاستعماري بشمال إفريقيا."
+      }
+    ]
+  }
+];
+
+const finalQuestions = [
+  {
+    q:"أي تسلسل سببي يعبّر بدقة عن تحولات الفترة؟",
+    options:["تطور الصناعة ← حاجة أكبر إلى المواد والأسواق ← توسع استعماري","توسع استعماري ← اختفاء الصناعة ← تراجع الإنتاج","ظهور النقابات ← إلغاء العمل بالأجر ← اختفاء المدن","تراجع البنوك ← غياب الاحتكارات ← انتشار التصنيع"],
+    answer:0,
+    why:"التحولات مترابطة: تطور الإنتاج والرساميل، ثم البحث عن الموارد والأسواق والنفوذ، مع نتائج اجتماعية واستعمارية."
+  },
+  {
+    q:"أي مقارنة بين الثورتين الصناعيتين صحيحة؟",
+    options:["اعتمدت الأولى أساسا على الفحم والبخار، وبرزت في الثانية الكهرباء والبترول والكيمياء","اعتمدت الأولى على البترول، والثانية على المحرك البخاري فقط","لم تعرف الثانية أي تطور تقني","سبقت الثانية الأولى زمنيا"],
+    answer:0,
+    why:"هذا تمييز أساسي، مع استمرار بعض تقنيات المرحلة الأولى وتطورها خلال المرحلة الثانية."
+  },
+  {
+    q:"ما الفرق بين التروست والكارتل؟",
+    options:["التروست اندماج تحت إدارة موحدة، والكارتل اتفاق بين مؤسسات مستقلة","التروست نقابة عمالية، والكارتل بنك مركزي","كلاهما يعني المشاغل اليدوية","الكارتل اختراع تقني والتروست وسيلة نقل"],
+    answer:0,
+    why:"كلاهما شكل احتكاري، لكن طبيعة العلاقة بين المؤسسات تختلف."
+  },
+  {
+    q:"أي استجابة اجتماعية ارتبطت بظروف العمل في المصانع؟",
+    options:["تنظيم النقابات والإضرابات والمطالبة بتشريعات اجتماعية","تكوين التروستات لرفع الأسعار","التوسع الاستعماري بحثا عن الموانئ","إلغاء نظام الأجور"],
+    answer:0,
+    why:"الحركة العمالية سعت إلى تحسين الأجور والشروط وتقليص ساعات العمل وحماية الفئات الهشة."
+  },
+  {
+    q:"أي ترتيب زمني صحيح؟",
+    options:["الثورة الصناعية الأولى ← الثورة الثانية ← مؤتمر برلين ← فرض الحماية على المغرب","مؤتمر برلين ← الثورة الصناعية الأولى ← الحماية ← الثورة الثانية","الحماية بالمغرب ← مؤتمر برلين ← الثورة الأولى ← الثانية","الثورة الثانية ← الحماية ← الثورة الأولى ← مؤتمر برلين"],
+    answer:0,
+    why:"الأولى منذ أواخر القرن 18، والثانية منذ حوالي 1870، وبرلين 1884–1885، والحماية بالمغرب 1912."
+  },
+  {
+    q:"استنزفت شركة استعمارية المعادن، ووجّهت السكك الحديدية نحو الميناء لتصديرها. ما الانعكاس الذي يوضحه المثال؟",
+    options:["إخضاع اقتصاد المستعمرة لمصالح القوة الاستعمارية","تحقيق استقلال السكان الاقتصادي","اختفاء الاستغلال الاستعماري","إلغاء التجارة الخارجية"],
+    answer:0,
+    why:"كانت بعض منشآت النقل والاستثمار توجه أساسا لخدمة استغلال الثروات وتصديرها، مع مقاومة السكان للهيمنة."
+  }
+];
+
+let gameState = "start";
+let stageIndex = 0;
+let score = 0;
+let lives = 3;
+let evidence = 0;
+let timeLeft = 0;
+let combo = 0;
+let hintUsed = false;
+let hintUntil = 0;
+let cards = [];
+let particles = [];
+let floaters = [];
+let spawnTimer = 0;
+let spawnCount = 0;
+let elapsed = 0;
+let lastLabel = "";
+let shake = 0;
+let W = 900;
+let H = 520;
+let lastTime = performance.now();
+let toastUntil = 0;
+let lastLane = -1;
+let lastFocus = null;
+let modalOnClose = null;
+let muted = false;
+let audioCtx = null;
+let bestScore = 0;
+let stageCheckpoint = 0;
+let evidenceCheckpoint = 0;
+let currentQuiz = null;
+let quizIndex = 0;
+let quizCorrect = 0;
+let stats = freshStats();
+let player = {x:450,y:450,w:124,h:48,target:null};
+const keys = {left:false,right:false};
+let dragging = false;
+
+function freshStats(){
+  return {
+    evidence:0,
+    qTotal:0,
+    qCorrect:0,
+    wrong:[],
+    stages:stages.map(()=>({correct:0,total:0}))
+  };
+}
+
+try{bestScore = Number(localStorage.getItem("marssad1900Best")) || 0;}catch(e){}
+$("bestStart").textContent = bestScore.toLocaleString("ar-MA");
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[ch]));
+}
+function clamp(value,min,max){return Math.max(min,Math.min(max,value));}
+function shuffle(array){
+  const copy = array.slice();
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+
+function initAudio(){
+  if(muted)return;
+  try{
+    if(!audioCtx)audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+  }catch(e){}
+}
+function tone(freq,duration,type,volume,delay){
+  if(muted)return;
+  initAudio();
+  if(!audioCtx)return;
+  const start = audioCtx.currentTime+(delay||0);
+  const oscillator = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  oscillator.type=type||"sine";
+  oscillator.frequency.setValueAtTime(freq,start);
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.exponentialRampToValueAtTime(volume||0.045,start+.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+  oscillator.connect(gain);
+  gain.connect(audioCtx.destination);
+  oscillator.start(start);
+  oscillator.stop(start+duration+.03);
+}
+function sfx(name){
+  if(muted)return;
+  if(name==="correct"){tone(520,.12,"sine",.045,0);tone(700,.16,"sine",.04,.08);}
+  else if(name==="wrong"){tone(190,.18,"sawtooth",.035,0);tone(145,.2,"sawtooth",.025,.1);}
+  else if(name==="click")tone(330,.06,"sine",.025,0);
+  else if(name==="stage"){tone(523,.17,"triangle",.04,0);tone(659,.18,"triangle",.04,.12);tone(784,.25,"triangle",.045,.24);}
+  else if(name==="hint"){tone(440,.1,"sine",.03,0);tone(880,.22,"sine",.03,.1);}
+  else if(name==="finish"){tone(523,.18,"triangle",.045,0);tone(659,.18,"triangle",.045,.13);tone(784,.18,"triangle",.045,.26);tone(1046,.35,"triangle",.04,.39);}
+}
+
+function openModal(options){
+  if(modalBackdrop.hidden)lastFocus=document.activeElement;
+  $("app").inert=true;
+  modalOnClose = options.onClose || null;
+  modalKicker.textContent = options.kicker || "";
+  modalTitle.textContent = options.title || "";
+  modalBody.innerHTML = options.body || "";
+  modal.classList.toggle("wide",!!options.wide);
+  modalClose.hidden = !options.closable;
+  modalActions.innerHTML = "";
+  (options.actions||[]).forEach(action=>{
+    const button=document.createElement("button");
+    button.className="btn "+(action.className||"btn-primary");
+    button.textContent=action.label;
+    if(action.id)button.id=action.id;
+    button.addEventListener("click",()=>{
+      sfx("click");
+      if(action.close!==false)closeModal(false);
+      if(action.onClick)action.onClick();
+    });
+    modalActions.appendChild(button);
+  });
+  modalBackdrop.hidden=false;
+  modal.scrollTop=0;
+  pauseBtn.hidden=true;
+  requestAnimationFrame(()=>{
+    if(modalBackdrop.hidden)return;
+    const focusTarget=modalBody.querySelector('.option-btn')||modalActions.querySelector('button')||modalClose;
+    if(focusTarget&&!focusTarget.hidden)focusTarget.focus({preventScroll:true});
+  });
+}
+function closeModal(invokeCallback){
+  if(modalBackdrop.hidden)return;
+  modalBackdrop.hidden=true;
+  $("app").inert=false;
+  if(lastFocus&&lastFocus.isConnected&&lastFocus.getClientRects().length)lastFocus.focus({preventScroll:true});
+  const callback=modalOnClose;
+  modalOnClose=null;
+  if(invokeCallback&&callback)callback();
+  if(gameState==="playing")pauseBtn.hidden=false;
+}
+modalClose.addEventListener("click",()=>closeModal(true));
+modalBackdrop.addEventListener("click",event=>{
+  if(event.target===modalBackdrop&&!modalClose.hidden)closeModal(true);
+});
+
+function showToast(text,type){
+  toastUntil=elapsed+2.2;
+  statusToast.textContent=text;
+  statusToast.className="status-toast "+(type||"");
+  statusToast.hidden=false;
+  if(gameState==='stageclear')toastUntil=Infinity;
+}
+
+function updateHUD(){
+  const stage=stages[stageIndex];
+  $("stageHud").textContent=(stageIndex+1)+" / "+stages.length;
+  $("stageHud").dir='ltr';
+  $("stageHud").title=stage.title;
+  $("scoreHud").textContent=Math.max(0,score).toLocaleString("ar-MA");
+  $("livesHud").textContent="♥".repeat(Math.max(0,lives))+"♡".repeat(Math.max(0,3-lives));
+  $("livesHud").setAttribute("aria-label",lives+" محاولات متبقية");
+  $("evidenceHud").textContent=evidence+"/"+stage.goal;
+  $("evidenceFill").style.width=(100*evidence/stage.goal)+"%";
+  const seconds=Math.max(0,Math.ceil(timeLeft));
+  $("timeHud").textContent=seconds+" ث";
+  $("timeHud").classList.toggle("danger",seconds<=10&&gameState==="playing");
+  $("comboBadge").hidden=combo<2;
+  $("comboBadge").textContent="سلسلة ×"+combo;
+  $("hintCount").textContent=hintUsed?"0":"1";
+  hintBtn.disabled=hintUsed||gameState!=="playing";
+  pauseBtn.hidden=gameState!=="playing";
+}
+
+function startGame(){
+  initAudio();
+  closeModal(false);
+  startScreen.hidden=true;
+  resultScreen.hidden=true;
+  gameScreen.hidden=false;
+  stageIndex=0;
+  score=0;
+  lives=3;
+  stats=freshStats();
+  cards=[];
+  particles=[];
+  floaters=[];
+  player.x=0;
+  setupStage();
+}
+function setupStage(){
+  const stage=stages[stageIndex];
+  gameState="briefing";
+  evidence=0;
+  lives=3;
+  combo=0;
+  hintUsed=false;
+  hintUntil=0;
+  timeLeft=stage.time;
+  elapsed=0;
+  cards=[];
+  particles=[];
+  floaters=[];
+  spawnTimer=.25;
+  spawnCount=0;
+  lastLabel='';lastLane=-1;shake=0;dragging=false;
+  statusToast.hidden=true;toastUntil=0;
+  player.x=0;
+  window.scrollTo(0,0);
+  stageCheckpoint=score;
+  evidenceCheckpoint=stats.evidence;
+  keys.left=keys.right=false;
+  player.target=null;
+  $("missionPrompt").innerHTML=escapeHTML(stage.prompt)+"<small>الهدف: "+stage.goal+" أدلة صحيحة</small>";
+  updateHUD();
+  requestAnimationFrame(resizeCanvas);
+  openModal({
+    kicker:"المحطة "+(stageIndex+1)+" من "+stages.length+" • "+stage.period,
+    title:stage.title,
+    body:
+      "<div class='brief-card'><b>الفكرة الأساسية:</b><br>"+escapeHTML(stage.brief)+"</div>"+
+      "<p><b>مهمتك:</b> "+escapeHTML(stage.prompt)+". اجمع "+stage.goal+" بطاقات في "+stage.time+" ثانية.</p>"+
+      "<p>حرّك «نور» بالسهمين أو بالسحب. ضع صينية المركبة تحت الدليل الصحيح وابتعد عن البطاقة الدخيلة.</p>"+
+      "<div class='rule-strip'><span>دليل صحيح: <bdi>+100</bdi> مع مكافأة التتابع</span><span>بطاقة دخيلة: قلب واحد وخصم 50 نقطة</span><span>كاشف واحد: خصم 25 نقطة</span></div>"+
+      "<p><b>مفتاح التذكر:</b> "+escapeHTML(stage.memory)+"</p>",
+    actions:[{label:"ابدأ المحطة ←",onClick:beginStage}]
+  });
+}
+function beginStage(){
+  resizeCanvas();
+  gameState="playing";
+  lastTime=performance.now();
+  updateHUD();
+  showToast("حرّك مركبة نور والتقط الدليل المناسب","");
+}
+function retryStage(){
+  closeModal(false);
+  resultScreen.hidden=true;
+  startScreen.hidden=true;
+  gameScreen.hidden=false;
+  score=stageCheckpoint;
+  stats.evidence=evidenceCheckpoint;
+  setupStage();
+}
+function showStart(){
+  closeModal(false);
+  gameState="start";
+  gameScreen.hidden=true;
+  resultScreen.hidden=true;
+  startScreen.hidden=false;
+  pauseBtn.hidden=true;
+  cards=[];
+  keys.left=keys.right=false;
+  $("bestStart").textContent=bestScore.toLocaleString("ar-MA");
+}
+
+function completeCollection(){
+  if(gameState!=="playing")return;
+  gameState="stageclear";
+  cards=[];
+  keys.left=keys.right=false;
+  const bonus=Math.ceil(timeLeft)*2;
+  score+=bonus;
+  sfx("stage");
+  burst(player.x,player.y,"#ffc857",35);
+  showToast("اكتمل ملف المحطة! مكافأة الوقت +"+bonus,"good");
+  updateHUD();
+  setTimeout(()=>{
+    if(gameState==="stageclear")startStageQuiz();
+  },750);
+}
+function startStageQuiz(){
+  startQuiz(stages[stageIndex].quiz,"stage");
+}
+function startFinalQuiz(){
+  gameState="quiz";
+  $("missionPrompt").innerHTML="الاختبار الختامي<small>قِس مدى تمكّنك من الربط بين المحطات</small>";
+  startQuiz(finalQuestions,"final");
+}
+
+function startQuiz(questions,context){
+  gameState="quiz";
+  currentQuiz={questions:questions.map(q=>{
+    const order=shuffle(q.options.map((_,i)=>i));
+    return {...q,options:order.map(i=>q.options[i]),answer:order.indexOf(q.answer)};
+  }),context:context};
+  quizIndex=0;
+  quizCorrect=0;
+  updateHUD();
+  showQuestion();
+}
+function showQuestion(){
+  const question=currentQuiz.questions[quizIndex];
+  const total=currentQuiz.questions.length;
+  const contextName=currentQuiz.context==="final"?"الاختبار الختامي":"اختبار "+stages[stageIndex].title;
+  const letters=["أ","ب","ج","د","هـ"];
+  const optionsHTML=question.options.map((option,index)=>
+    "<button class='option-btn' data-answer='"+index+"'>"+
+      "<span class='option-letter'>"+letters[index]+"</span>"+
+      "<span>"+escapeHTML(option)+"</span>"+
+    "</button>"
+  ).join("");
+  openModal({
+    kicker:contextName+" • السؤال "+(quizIndex+1)+" من "+total,
+    title:currentQuiz.context==="final"?"ماذا تعلمت من الرحلة؟":"تحقق من فهمك",
+    body:
+      "<div class='quiz-progress'><div style='width:"+(100*(quizIndex+1)/total)+"%'></div></div>"+
+      "<div class='question-text'>"+escapeHTML(question.q)+"</div>"+
+      "<div class='quiz-options'>"+optionsHTML+"</div>"+
+      "<div id='answerFeedback' aria-live='polite'></div>"
+  });
+  modalActions.innerHTML="";
+  modalBody.querySelectorAll(".option-btn").forEach(button=>{
+    button.addEventListener("click",()=>answerQuestion(Number(button.dataset.answer)));
+  });
+}
+function answerQuestion(selected){
+  const question=currentQuiz.questions[quizIndex];
+  const correct=selected===question.answer;
+  const buttons=modalBody.querySelectorAll(".option-btn");
+  buttons.forEach((button,index)=>{
+    button.disabled=true;
+    if(index===question.answer)button.classList.add("correct");
+    if(index===selected&&!correct)button.classList.add("wrong");
+  });
+  stats.qTotal++;
+  if(currentQuiz.context==="stage"){
+    stats.stages[stageIndex].total++;
+  }
+  if(correct){
+    stats.qCorrect++;
+    quizCorrect++;
+    score+=150;
+    if(currentQuiz.context==="stage")stats.stages[stageIndex].correct++;
+    sfx("correct");
+  }else{
+    stats.wrong.push({
+      q:question.q,
+      selected:question.options[selected],
+      correct:question.options[question.answer],
+      why:question.why,
+      source:currentQuiz.context==="final"?"الاختبار الختامي":stages[stageIndex].title
+    });
+    sfx("wrong");
+  }
+  const feedback=$("answerFeedback");
+  feedback.className="answer-feedback "+(correct?"good":"bad");
+  feedback.innerHTML=
+    "<strong>"+(correct?"✔ إجابة صحيحة: +150 نقطة":"✘ إجابة غير صحيحة. الجواب الصحيح: "+escapeHTML(question.options[question.answer]))+"</strong>"+
+    escapeHTML(question.why);
+  const next=document.createElement("button");
+  next.className="btn btn-primary";
+  const last=quizIndex===currentQuiz.questions.length-1;
+  next.textContent=last?(currentQuiz.context==="final"?"عرض النتيجة النهائية":"إنهاء المحطة"):"السؤال التالي ←";
+  next.addEventListener("click",()=>{
+    sfx("click");
+    if(last){
+      if(currentQuiz.context==="final")finishGame();
+      else showStageComplete();
+    }else{
+      quizIndex++;
+      showQuestion();
+    }
+  });
+  modalActions.innerHTML="";
+  modalActions.appendChild(next);
+  next.focus();
+  updateHUD();
+}
+function showStageComplete(){
+  const stage=stages[stageIndex];
+  const stageStat=stats.stages[stageIndex];
+  const lastStage=stageIndex===stages.length-1;
+  openModal({
+    kicker:"تم إنجاز المحطة "+(stageIndex+1),
+    title:lastStage?"اكتملت ملفات الأرشيف!":"أحسنت، الملف أصبح مكتملا",
+    body:
+      "<span class='success-seal'>✔ "+evidence+" أدلة صحيحة</span>"+
+      "<div class='brief-card'><b>الخلاصة:</b><br>"+escapeHTML(stage.brief)+"</div>"+
+      "<p><b>نتيجة اختبار المحطة:</b> "+stageStat.correct+" / "+stageStat.total+"</p>"+
+      "<p><b>لا تنسَ:</b> "+escapeHTML(stage.memory)+"</p>"+
+      (lastStage?"<p>بقي الاختبار الختامي لقياس قدرتك على الربط بين جميع المحطات.</p>":""),
+    actions:[{
+      label:lastStage?"انتقل إلى الاختبار الختامي ←":"المحطة التالية ←",
+      onClick:()=>{
+        if(lastStage)startFinalQuiz();
+        else{stageIndex++;setupStage();}
+      }
+    }]
+  });
+}
+
+function finishGame(){
+  gameState="end";
+  closeModal(false);
+  sfx("finish");
+  if(score>bestScore){
+    bestScore=score;
+    $("bestStart").textContent=bestScore.toLocaleString('ar-MA');
+    try{localStorage.setItem("marssad1900Best",String(bestScore));}catch(e){}
+  }
+  renderResult(true,"");
+}
+function failGame(reason){
+  if(gameState==="gameover")return;
+  gameState="gameover";
+  keys.left=keys.right=false;
+  cards=[];
+  sfx("wrong");
+  renderResult(false,reason);
+}
+function renderResult(success,reason){
+  closeModal(false);
+  gameScreen.hidden=true;
+  startScreen.hidden=true;
+  resultScreen.hidden=false;
+  window.scrollTo(0,0);
+  pauseBtn.hidden=true;
+  const accuracy=stats.qTotal?Math.round(100*stats.qCorrect/stats.qTotal):0;
+  let grade="مستكشف يحتاج إلى مراجعة";
+  if(accuracy>=85)grade="خبير التحولات الرأسمالية";
+  else if(accuracy>=65)grade="مؤرخ واعد";
+  else if(accuracy>=45)grade="في طريق التمكن";
+  if(!success){
+    resultScreen.innerHTML=
+      "<div class='result-head'>"+
+        "<div class='result-medal fail'>!</div>"+
+        "<div class='eyebrow'>انتهت المحاولة</div>"+
+        "<h2>توقفت مركبة نور مؤقتا</h2>"+
+        "<p>"+escapeHTML(reason)+" راجع مفتاح المحطة ثم حاول من جديد؛ الاختبارات القصيرة ستساعدك على التصحيح.</p>"+
+      "</div>"+
+      "<div class='result-metrics'>"+
+        "<div class='metric'><b>"+Math.max(0,score).toLocaleString("ar-MA")+"</b><span>النقاط الحالية</span></div>"+
+        "<div class='metric'><b>"+stats.evidence+"</b><span>الأدلة المجموعة</span></div>"+
+        "<div class='metric'><b>"+(stats.qTotal?accuracy+'%':'—')+"</b><span>دقة الاختبارات</span></div>"+
+      "</div>"+
+      "<div class='breakdown'><h3>مفتاح المحطة الحالية</h3><p>"+escapeHTML(stages[stageIndex].memory)+"</p><p>"+escapeHTML(stages[stageIndex].brief)+"</p></div>"+
+      "<div class='result-actions'>"+
+        "<button id='retryStageResult' class='btn btn-primary'>إعادة المحطة</button>"+
+        "<button id='guideResult' class='btn btn-secondary'>مراجعة الدرس</button>"+
+        "<button id='restartResult' class='btn btn-ghost'>من البداية</button>"+
+      "</div>";
+    $("retryStageResult").addEventListener("click",retryStage);
+    $("guideResult").addEventListener("click",openGuide);
+    $("restartResult").addEventListener("click",startGame);
+    return;
+  }
+  const breakdown=stages.map((stage,index)=>{
+    const item=stats.stages[index];
+    return "<div class='breakdown-row'><b>"+escapeHTML(stage.title)+"</b><span>"+item.correct+" / "+item.total+" في الاختبار</span><span>الهدف: "+stage.goal+" أدلة</span></div>";
+  }).join("");
+  const review=stats.wrong.length?stats.wrong.map((item,index)=>
+    "<details><summary>"+(index+1)+". "+escapeHTML(item.q)+"</summary>"+
+      "<p><b>المصدر:</b> "+escapeHTML(item.source)+"</p>"+
+      "<p><b>الجواب الصحيح:</b> "+escapeHTML(item.correct)+"</p>"+
+      "<p>"+escapeHTML(item.why)+"</p>"+
+    "</details>"
+  ).join(""):"<p>✔ جميع إجابات الاختبارات صحيحة. أحسنت ضبط المفاهيم والعلاقات!</p>";
+  resultScreen.innerHTML=
+    "<div class='result-head'>"+
+      "<div class='result-medal'>1900</div>"+
+      "<div class='eyebrow'>اكتملت الرحلة</div>"+
+      "<h2>"+grade+"</h2>"+
+      "<p>رمّمت أرشيف التحولات الرأسمالية، وأنجزت اختبارات المحطات والاختبار الختامي. راجع التصحيح أسفله لتثبيت تعلماتك.</p>"+
+    "</div>"+
+    "<div class='result-metrics'>"+
+      "<div class='metric'><b>"+score.toLocaleString("ar-MA")+"</b><span>مجموع النقاط</span></div>"+
+      "<div class='metric'><b>"+accuracy+"%</b><span>دقة الإجابات</span></div>"+
+      "<div class='metric'><b>"+stats.qCorrect+" / "+stats.qTotal+"</b><span>إجابات صحيحة</span></div>"+
+    "</div>"+
+    "<div class='breakdown'><h3>حصيلة المحطات</h3>"+breakdown+"</div>"+
+    "<div class='review-box'><h3>بطاقة التصحيح الشخصية</h3>"+review+"</div>"+
+    "<div class='result-actions'>"+
+      "<button id='restartResult' class='btn btn-primary'>رحلة جديدة</button>"+
+      "<button id='guideResult' class='btn btn-secondary'>مراجعة شاملة</button>"+
+      "<button id='homeResult' class='btn btn-ghost'>الشاشة الرئيسية</button>"+
+    "</div>";
+  $("restartResult").addEventListener("click",startGame);
+  $("guideResult").addEventListener("click",openGuide);
+  $("homeResult").addEventListener("click",showStart);
+}
+
+function openGuide(){
+  if(!["start","end","gameover","playing"].includes(gameState))return;
+  const wasPlaying=gameState==="playing";
+  if(wasPlaying){
+    gameState="guide";
+    keys.left=keys.right=false;dragging=false;player.target=null;
+  }
+  const resume=()=>{
+    if(wasPlaying&&gameState==="guide"){
+      gameState="playing";
+      lastTime=performance.now();
+      updateHUD();
+    }
+  };
+  openModal({
+    kicker:"ملخص مركّز للمراجعة",
+    title:"التحولات الكبرى للعالم الرأسمالي",
+    wide:true,
+    closable:true,
+    onClose:resume,
+    body:
+      "<p>الرأسمالية نظام يقوم على الملكية الخاصة لوسائل الإنتاج واستثمار الرساميل بهدف تحقيق الربح. عرفت تحولات صناعية ومالية واجتماعية واستعمارية مترابطة.</p>"+
+      "<div class='guide-grid'>"+
+        "<article class='guide-card'><h3>1. الثورة الصناعية الأولى</h3><p>انطلقت بإنجلترا منذ أواخر القرن 18. مقوماتها: الفحم، المحرك البخاري، النسيج الآلي، الحديد والسكك الحديدية ونظام المصنع.</p></article>"+
+        "<article class='guide-card'><h3>2. الثورة الصناعية الثانية</h3><p>منذ حوالي 1870: الكهرباء، البترول، الصلب، الكيمياء، محرك الاحتراق الداخلي ووسائل اتصال جديدة. برزت ألمانيا والولايات المتحدة إلى جانب إنجلترا.</p></article>"+
+        "<article class='guide-card'><h3>3. التركيز الرأسمالي</h3><p>تضخمت المؤسسات وتداخل الرأسمال الصناعي والمالي، وازداد دور البنوك والبورصة. الكارتل اتفاق شركات مستقلة، والتروست اندماج تحت إدارة موحدة.</p></article>"+
+        "<article class='guide-card'><h3>4. الانعكاسات الاجتماعية</h3><p>نمو المدن، بروز البرجوازية والبروليتاريا، انتشار الأجر، ظروف عمل قاسية، ثم النقابات والإضرابات والأفكار الاشتراكية والقوانين الاجتماعية التدريجية.</p></article>"+
+        "<article class='guide-card'><h3>5. الإمبريالية والتوسع الاستعماري</h3><p>دوافعها اقتصادية وسياسية واستراتيجية: مواد أولية، أسواق، توظيف الرساميل ومواقع نفوذ. برلين 1884–1885 نموذج لتنظيم التنافس على إفريقيا.</p></article>"+
+        "<article class='guide-card'><h3>6. النتائج والمقاومة</h3><p>إخضاع الشعوب واستنزاف الثروات وفرض حدود وبنيات تخدم الاستعمار، مع بنى نقل مرتبطة بمصالحه. وقاومت الشعوب الهيمنة؛ وفُرضت الحماية على المغرب سنة 1912.</p></article>"+
+      "</div>"+
+      "<ul class='term-list'>"+
+        "<li><b>التحضر:</b> نمو سكان المدن وتوسعها بفعل الهجرة والأنشطة الصناعية والخدمية.</li>"+
+        "<li><b>البروليتاريا:</b> العمال الأجراء الذين لا يملكون وسائل الإنتاج.</li>"+
+        "<li><b>الإمبريالية:</b> توسع الهيمنة الاقتصادية والسياسية المرتبط بتحول الرأسمالية الصناعية والمالية.</li>"+
+      "</ul>",
+    actions:[{label:wasPlaying?"العودة إلى اللعب":"فهمت، إغلاق المراجعة",onClick:resume}]
+  });
+}
+
+function pauseGame(){
+  if(gameState!=="playing")return;
+  gameState="paused";
+  keys.left=keys.right=false;dragging=false;player.target=null;
+  updateHUD();
+  openModal({
+    kicker:"توقف مؤقت",
+    title:"خذ نفسا يا نور",
+    body:"<p>توقف الوقت والبطاقات. يمكنك الاستئناف أو إعادة المحطة الحالية.</p>",
+    closable:true,
+    onClose:resumeGame,
+    actions:[
+      {label:"استئناف اللعب",onClick:resumeGame},
+      {label:"إعادة المحطة",className:"btn-secondary",onClick:retryStage},
+      {label:"الخروج للرئيسية",className:"btn-ghost",onClick:showStart}
+    ]
+  });
+}
+function resumeGame(){
+  if(gameState==="paused"){
+    gameState="playing";
+    lastTime=performance.now();
+    updateHUD();
+  }
+}
+function useHint(){
+  if(gameState!=="playing"||hintUsed)return;
+  hintUsed=true;
+  hintUntil=elapsed+2.8;
+  score=Math.max(0,score-25);
+  sfx("hint");
+  showToast("الكاشف يضيء البطاقات الصحيحة بالذهبي لمدة قصيرة • −25","good");
+  updateHUD();
+}
+
+function laneCount(){return Math.max(2,Math.min(5,Math.floor(W/155)));}
+function cardDimensions(){
+  const lanes=laneCount();
+  return {w:Math.min(206,W/lanes-12),h:clamp(H*.15,48,68)};
+}
+function resizeCanvas(){
+  if(gameScreen.hidden||!ctx)return;
+  const rect=canvas.getBoundingClientRect();
+  if(rect.width<10||rect.height<10)return;
+  const oldW=W,oldY=player.y;
+  W=rect.width;H=rect.height;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+  player.w=Math.min(clamp(W*.18,92,152),H*.52,W*.32);
+  player.h=player.w*.66;
+  player.y=H-player.h-14;
+  player.x=clamp(player.x?player.x*W/oldW:W/2,player.w/2+5,W-player.w/2-5);
+  if(player.target!==null)player.target=clamp(player.target*W/oldW,player.w/2+5,W-player.w/2-5);
+  const size=cardDimensions(),lanes=laneCount();
+  let previous=-1;
+  cards.forEach((card,i)=>{
+    const progress=(card.y+card.h)/Math.max(1,oldY);
+    let lane=clamp(Math.floor((card.x+card.w/2)*lanes/oldW),0,lanes-1);
+    if(lane===previous)lane=(lane+1)%lanes;
+    previous=lane;
+    card.w=size.w;card.h=size.h;card.x=(lane+.5)*W/lanes-card.w/2;
+    card.y=progress*player.y-card.h;
+    card.lane=lane;
+  });
+  lastLane=previous;
+}
+function spawnCard(){
+  const stage=stages[stageIndex];
+  spawnCount++;
+  const shouldBeCorrect=spawnCount%3!==0;
+  const pool=shouldBeCorrect?stage.facts:stage.decoys;
+  let options=pool.filter(item=>item.text!==lastLabel);
+  if(!options.length)options=pool;
+  const fact=options[Math.floor(Math.random()*options.length)];
+  lastLabel=fact.text;
+  const {w,h}=cardDimensions();
+  const lanes=laneCount();
+  const available=Array.from({length:lanes},(_,i)=>i).filter(i=>i!==lastLane);
+  const lane=available[Math.floor(Math.random()*available.length)];
+  lastLane=lane;
+  const x=(lane+.5)*W/lanes-w/2;
+  cards.push({
+    text:fact.text,
+    ok:fact.ok,
+    why:fact.why,
+    x:x,
+    y:-h-12,
+    w:w,
+    h:h,
+    lane:lane,passed:false,
+    phase:Math.random()*Math.PI*2
+  });
+}
+function update(dt,now){
+  const moveSpeed=Math.max(310,W*.53);
+  if(keys.left){player.x-=moveSpeed*dt;player.target=null;}
+  if(keys.right){player.x+=moveSpeed*dt;player.target=null;}
+  if(!keys.left&&!keys.right&&player.target!==null){
+    player.x+=(player.target-player.x)*Math.min(1,dt*15);
+  }
+  player.x=clamp(player.x,player.w/2+5,W-player.w/2-5);
+  elapsed+=dt;
+  if(elapsed>=toastUntil)statusToast.hidden=true;
+  timeLeft-=dt;
+  if(timeLeft<=0){
+    timeLeft=0;
+    updateHUD();
+    failGame("نفد وقت المحطة قبل اكتمال عدد الأدلة المطلوبة.");
+    return;
+  }
+  spawnTimer-=dt;
+  if(spawnTimer<=0&&cards.length<8){
+    spawnCard();
+    spawnTimer=.86+Math.random()*.38-Math.min(.1,stageIndex*.025);
+  }
+  const fallSpeed=Math.min(H*.185+stageIndex*8+Math.min(22,elapsed*.35),Math.max(36,(player.y-cardDimensions().h)/1.8));
+  for(let i=cards.length-1;i>=0;i--){
+    const card=cards[i];
+    const previousBottom=card.y+card.h;
+    card.y+=fallSpeed*dt;
+    card.phase+=dt*2;
+    const crossing=!card.passed&&previousBottom<=player.y&&card.y+card.h>=player.y;
+    if(crossing)card.passed=true;
+    const caught=crossing&&Math.abs(card.x+card.w/2+Math.sin(card.phase)*2-player.x)<=player.w*.5+card.w*.28;
+    if(caught){
+      cards.splice(i,1);
+      handleCatch(card);
+      if(gameState!=="playing")break;
+    }else if(card.y>H+8){
+      cards.splice(i,1);
+    }else if(crossing&&card.ok){
+      combo=0;
+    }
+  }
+  updateEffects(dt);
+  updateHUD();
+}
+function handleCatch(card){
+  if(card.ok){
+    combo++;
+    evidence++;
+    stats.evidence++;
+    const gain=100+Math.min(5,combo-1)*20;
+    score+=gain;
+    sfx("correct");
+    burst(player.x,player.y,"#fff3a0",18);
+    floaters.push({x:player.x,y:player.y-15,text:"+"+gain,color:"#fff3a0",life:1});
+    showToast("✔ "+card.text+" — "+card.why,"good");
+    if(navigator.vibrate)navigator.vibrate(18);
+    if(evidence>=stages[stageIndex].goal)completeCollection();
+  }else{
+    lives--;
+    combo=0;
+    score=Math.max(0,score-50);
+    shake=10;
+    sfx("wrong");
+    burst(player.x,player.y,"#ff7151",22);
+    floaters.push({x:player.x,y:player.y-15,text:"−50",color:"#ffb095",life:1});
+    showToast("✘ "+card.text+" — "+card.why,"bad");
+    if(navigator.vibrate)navigator.vibrate([35,30,35]);
+    if(lives<=0){
+      updateHUD();
+      failGame("نفدت طاقة المركبة بعد ثلاث بطاقات غير مناسبة.");
+    }
+  }
+  updateHUD();
+}
+function burst(x,y,color,count){
+  for(let i=0;i<count;i++){
+    const angle=Math.random()*Math.PI*2;
+    const speed=40+Math.random()*150;
+    particles.push({
+      x:x,y:y,
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed-35,
+      life:.55+Math.random()*.55,
+      max:1.1,
+      size:2+Math.random()*4,
+      color:color
+    });
+  }
+}
+function updateEffects(dt){
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];
+    p.life-=dt;
+    p.x+=p.vx*dt;
+    p.y+=p.vy*dt;
+    p.vy+=160*dt;
+    if(p.life<=0)particles.splice(i,1);
+  }
+  for(let i=floaters.length-1;i>=0;i--){
+    const f=floaters[i];
+    f.life-=dt;
+    f.y-=35*dt;
+    if(f.life<=0)floaters.splice(i,1);
+  }
+  shake=Math.max(0,shake-dt*32);
+}
+
+function roundedRect(context,x,y,w,h,r){
+  const radius=Math.min(r,w/2,h/2);
+  context.beginPath();
+  context.moveTo(x+radius,y);
+  context.lineTo(x+w-radius,y);
+  context.quadraticCurveTo(x+w,y,x+w,y+radius);
+  context.lineTo(x+w,y+h-radius);
+  context.quadraticCurveTo(x+w,y+h,x+w-radius,y+h);
+  context.lineTo(x+radius,y+h);
+  context.quadraticCurveTo(x,y+h,x,y+h-radius);
+  context.lineTo(x,y+radius);
+  context.quadraticCurveTo(x,y,x+radius,y);
+  context.closePath();
+}
+function drawBackground(now){
+  const colors=[['#70b6b3','#ffe4a3','#e59c58'],['#5f99af','#f4dfaa','#e69655'],['#73aaa4','#f4d69e','#dc884d'],['#8cabb8','#ffe4b6','#df8a54']][stageIndex];
+  const sky=ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,colors[0]);sky.addColorStop(.6,colors[1]);sky.addColorStop(1,colors[2]);
+  ctx.fillStyle=sky;ctx.fillRect(-10,-10,W+20,H+20);
+  const ground=H-14;
+  function circle(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();}
+  function line(x,y,u,v,c,n){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.strokeStyle=c;ctx.lineWidth=n;ctx.stroke();}
+  const sun=Math.min(W*.14,H*.22);
+  circle(W*.76,H*.32,sun*1.22,'#fff1a73a');circle(W*.76,H*.32,sun,'#ffeb9b');
+  ctx.strokeStyle='#fffaca75';ctx.lineWidth=2;ctx.beginPath();ctx.arc(W*.76,H*.32,sun*1.14,0,Math.PI*2);ctx.stroke();
+  for(let i=0;i<4;i++){
+    const x=((i*W*.31+now*.005)%(W+180))-90,y=H*(.14+(i%3)*.09),r=Math.min(H*.039,17);
+    ctx.save();ctx.globalAlpha=.52;
+    circle(x,y,r*1.5,'#fff9dc');circle(x+r*1.7,y+r*.3,r,'#fff9dc');circle(x-r*1.8,y+r*.4,r*.9,'#fff9dc');
+    ctx.fillStyle='#fff9dc';ctx.fillRect(x-r*4,y+r*.5,r*9,r*.5);ctx.restore();
+  }
+  for(let i=0;i<=20;i++){
+    const x=W*i/20-8,bw=W/18,bh=H*(.22+.055*((i*7)%4));
+    ctx.fillStyle='#76948788';ctx.fillRect(x,ground-bh,bw,bh);
+    if(i%3===1)ctx.fillRect(x+bw*.2,ground-bh-H*.095,bw*.21,H*.11);
+  }
+  const floor=ground-H*.12;
+  for(let i=0;i<8;i++){
+    const x=i*W/7.5-15,bw=W/7.5+2,bh=H*(.13+.042*((i*5)%3)),y=floor-bh;
+    if(i%3===0||i===5){
+      const sx=x+bw*.46,sy=y-H*(.15+(i%2)*.055),sw=Math.min(19,bw*.2);
+      for(let j=0;j<4;j++){
+        const progress=(now*.00017+j*.25)%1;
+        circle(sx+progress*H*.11,sy-progress*H*.14,sw*(.45+.7*progress),'rgba(255,248,216,'+(.48*(1-progress))+')');
+      }
+      ctx.fillStyle='#90664b';ctx.fillRect(sx-sw/2,sy,sw,y-sy+4);
+      ctx.fillStyle='#c2905e';ctx.fillRect(sx-sw/2,sy,sw*.34,y-sy);
+      for(let j=1;j<4;j++)line(sx-sw/2,sy+j*H*.03,sx+sw/2,sy+j*H*.03,'#eed099',Math.max(2,H*.009));
+      ctx.fillStyle='#285657';ctx.fillRect(sx-sw*.64,sy-3,sw*1.28,6);
+    }
+    ctx.fillStyle=i%2?'#3e726b':'#326561';ctx.fillRect(x,y,bw,bh);
+    ctx.beginPath();ctx.moveTo(x,y+1);ctx.lineTo(x+bw*.5,y-H*.053);ctx.lineTo(x+bw*.5,y);ctx.lineTo(x+bw,y-H*.053);ctx.lineTo(x+bw,y+2);ctx.fill();
+    const panes=Math.max(2,Math.floor(bw/22));
+    for(let j=0;j<panes;j++){
+      const px=x+5+j*(bw-5)/panes,pw=(bw-8)/panes*.59;
+      ctx.fillStyle=(j+i)%3===0?'#ffce79':'#d7bb78';
+      roundedRect(ctx,px,y+7,pw,Math.max(8,bh*.42),pw*.35);ctx.fill();
+      line(px+pw*.5,y+7,px+pw*.5,y+8+bh*.42,'#43706a',1.5);
+    }
+  }
+  if(stageIndex===1||stageIndex===3){
+    const x=W*.16,y=H*.31,s=H*.15;
+    ctx.save();ctx.strokeStyle='#25595a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-s*.45,floor);ctx.lineTo(x,y);ctx.lineTo(x+s*.45,floor);ctx.moveTo(x-s*.56,y+s*.4);ctx.lineTo(x+s*.56,y+s*.4);ctx.moveTo(x-s*.44,y+s*.75);ctx.lineTo(x+s*.44,y+s*.75);ctx.stroke();
+    if(stageIndex===1){ctx.beginPath();ctx.moveTo(0,y+s*.66);ctx.quadraticCurveTo(x*.65,y+s*.88,x,y+s*.4);ctx.quadraticCurveTo(W*.3,y+s*1.4,W*.52,y+s*.6);ctx.lineWidth=1.7;ctx.stroke();}
+    else{line(x,y,x+s*1.6,y+s*.4,'#25595a',4);line(x+s*1.35,y+s*.35,x+s*1.35,y+s*1.25,'#25595a',2);ctx.fillStyle='#25595a';ctx.fillRect(x+s*1.15,y+s*1.24,s*.4,s*.25);}
+    ctx.restore();
+  }
+  ctx.fillStyle='#1b4b4c';ctx.fillRect(-8,floor,W+16,H-floor+8);
+  for(let i=0;i<W+H*.2;i+=H*.21){
+    ctx.beginPath();ctx.arc(i,floor+H*.119,H*.08,Math.PI,Math.PI*2);ctx.fillStyle='#c98c54';ctx.fill();
+  }
+  line(0,floor,W,floor,'#e9b56a',3);
+  ctx.fillStyle='#13383a';ctx.fillRect(-8,ground-7,W+16,30);
+  for(let x=-10;x<W;x+=33){ctx.fillStyle='#9d653b';ctx.fillRect(x,ground,21,16);}
+  line(-8,ground,W+8,ground,'#fac26d',4);line(-8,ground+10,W+8,ground+10,'#cf9355',3);
+}
+function drawCard(card,now){
+  const hinted=elapsed<hintUntil&&card.ok;
+  const x=card.x+Math.sin(card.phase)*2,y=card.y,w=card.w,h=card.h;
+  ctx.save();ctx.translate(x,y);
+  if(card.passed)ctx.globalAlpha=.38;
+  ctx.shadowColor=hinted?'#ffde38':'#183c3d65';ctx.shadowBlur=hinted?20:7;ctx.shadowOffsetY=4;
+  ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(w-10,0);ctx.quadraticCurveTo(w,0,w,10);ctx.lineTo(w,h/2-5);ctx.arc(w,h/2,5,-Math.PI/2,-Math.PI*1.5,true);ctx.lineTo(w,h-10);ctx.quadraticCurveTo(w,h,w-10,h);ctx.lineTo(10,h);ctx.quadraticCurveTo(0,h,0,h-10);ctx.lineTo(0,h/2+5);ctx.arc(0,h/2,5,Math.PI/2,-Math.PI/2,true);ctx.lineTo(0,10);ctx.quadraticCurveTo(0,0,10,0);ctx.closePath();
+  ctx.fillStyle=hinted?'#ffe88a':'#fffbed';ctx.fill();ctx.shadowColor='transparent';ctx.lineWidth=hinted?4:2.5;ctx.strokeStyle=hinted?'#b86c00':'#1d5353';ctx.stroke();
+  roundedRect(ctx,7,6,w-14,h-12,5);ctx.strokeStyle=hinted?'#c27a18':'#d6b678';ctx.lineWidth=1;ctx.stroke();
+  const hasSeal=w>=165;
+  if(hasSeal){
+    ctx.setLineDash([3,3]);ctx.strokeStyle='#c3a572';ctx.beginPath();ctx.moveTo(34,7);ctx.lineTo(34,h-7);ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(20,h*.5,9,0,Math.PI*2);ctx.fillStyle=hinted?'#966118':'#be4f30';ctx.fill();
+    ctx.font='bold 13px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff3c3';ctx.fillText('✦',20,h*.5+1);
+  }
+  const inset=hasSeal?36:8,limit=w-inset-12;
+  let fontSize=clamp(Math.round(h*.31),14,19),lines;
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
+  do{
+    ctx.font='700 '+fontSize+'px Tahoma, Arial';lines=wrapText(card.text,limit);
+    if(lines.length<=2||fontSize<=11)break;
+    fontSize--;
+  }while(true);
+  if(lines.length>2)lines=[lines[0],lines.slice(1).join(' ')];
+  ctx.fillStyle='#103f44';
+  const lh=fontSize+3,ty=h*.5-(lines.length-1)*lh*.5;
+  lines.forEach((label,i)=>ctx.fillText(label,inset+limit*.5,ty+i*lh,limit));
+  if(hinted){ctx.fillStyle='#a75a02';roundedRect(ctx,w-25,-5,25,19,6);ctx.fill();ctx.fillStyle='#fff7c4';ctx.font='bold 15px Arial';ctx.fillText('✓',w-12.5,4);}
+  ctx.restore();
+}
+function wrapText(text,maxWidth){
+  const words=text.split(" ");
+  const lines=[];
+  let line="";
+  words.forEach(word=>{
+    const test=line?line+" "+word:word;
+    if(ctx.measureText(test).width>maxWidth&&line){
+      lines.push(line);
+      line=word;
+    }else line=test;
+  });
+  if(line)lines.push(line);
+  return lines;
+}
+function drawPlayer(now){
+  const x=player.x,y=player.y,w=player.w,s=w/150;
+  const bob=gameState==='playing'?Math.sin(now*.006)*1.5:0;
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.lineJoin='round';ctx.lineCap='round';
+  function box(x,y,w,h,r,fill,edge='#0a353b',weight=3){roundedRect(ctx,x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(edge){ctx.strokeStyle=edge;ctx.lineWidth=weight;ctx.stroke();}}
+  function disk(x,y,r,fill,edge='#0a353b',weight=3){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(edge){ctx.strokeStyle=edge;ctx.lineWidth=weight;ctx.stroke();}}
+  function line(x,y,u,v,c,n){ctx.strokeStyle=c;ctx.lineWidth=n;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();}
+  ctx.shadowColor='#062b2d99';ctx.shadowBlur=9;ctx.shadowOffsetY=4;
+  box(-62,31,124,49,18,'#116b66');ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  for(const side of [-1,1]){
+    line(side*54,56,side*64,8,'#0b363c',15);line(side*54,56,side*64,8,'#48c9a8',8);
+    disk(side*58,44,9,'#f5b451');
+    disk(side*43,83,16,'#12343a','#ffdb72',4);disk(side*43,83,9,'#c37c39',null);
+    const a=player.x/15;line(side*43-Math.cos(a)*8,83-Math.sin(a)*8,side*43+Math.cos(a)*8,83+Math.sin(a)*8,'#ffe19a',4);disk(side*43,83,3,'#fff5c2',null);
+  }
+  ctx.save();ctx.translate(0,bob);
+  box(-51,16,102,56,20,'#4dd2b6');box(-43,24,86,41,16,'#ffcb65');box(-39,27,78,35,13,'#103a43',null);
+  box(-25,34,9,16,4.5,'#fff1a4',null);box(16,34,9,16,4.5,'#fff1a4',null);
+  ctx.strokeStyle='#fff1a4';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-7,49);ctx.quadraticCurveTo(0,57,7,49);ctx.stroke();
+  line(-30,52,-26,52,'#f0895b',3);line(26,52,30,52,'#f0895b',3);
+  box(-48,13,96,12,5,'#155657');disk(0,19,10,'#ffcb65','#113e43',2.5);disk(0,19,6.4,'#fff6d0',null);line(0,15,0,19,'#103e43',1.8);line(0,19,3,21,'#103e43',1.8);
+  ctx.restore();
+  box(-63,65,126,15,6,'#ecad49');box(-27,64,54,19,6,'#fff2c9','#0b3a3e',2.5);
+  ctx.font='900 15px Tahoma,Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';ctx.fillStyle='#164c4b';ctx.fillText('نور',0,73);
+  ctx.shadowColor='#ffd675aa';ctx.shadowBlur=9;
+  box(-75,-3,150,13,5,'#ffc551','#10383b',3);ctx.shadowBlur=0;
+  line(-67,0,67,0,'#fff3aa',3);box(-75,-8,10,18,4,'#e68f3c');box(65,-8,10,18,4,'#e68f3c');
+  ctx.restore();
+}
+function drawEffects(){
+  particles.forEach(p=>{
+    ctx.globalAlpha=clamp(p.life/p.max,0,1);
+    ctx.fillStyle=p.color;
+    ctx.fillRect(p.x-p.size/2,p.y-p.size/2,p.size,p.size);
+  });
+  ctx.globalAlpha=1;
+  floaters.forEach(f=>{
+    ctx.globalAlpha=clamp(f.life,0,1);
+    ctx.fillStyle=f.color;
+    ctx.font='900 22px Tahoma, Arial';ctx.direction='ltr';
+    ctx.textAlign='center';ctx.strokeStyle='#173d40';ctx.lineWidth=5;ctx.lineJoin='round';
+    ctx.strokeText(f.text,f.x,f.y);ctx.fillText(f.text,f.x,f.y);
+  });
+  ctx.globalAlpha=1;
+}
+function draw(now){
+  if(!ctx||gameScreen.hidden)return;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  ctx.save();
+  if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  drawBackground(now);
+  cards.forEach(card=>drawCard(card,now));
+  drawPlayer(now);
+  drawEffects();
+  ctx.restore();
+  if(gameState==="paused"||gameState==="guide"){
+    ctx.fillStyle="rgba(8,15,30,.35)";
+    ctx.fillRect(0,0,W,H);
+  }
+}
+function loop(now){
+  const dt=Math.min(.034,Math.max(0,(now-lastTime)/1000));
+  lastTime=now;
+  if(!gameScreen.hidden){
+    if(gameState==="playing")update(dt,now);
+    else if(gameState==='stageclear'||gameState==='quiz')updateEffects(dt);
+    draw(elapsed*1000);
+  }
+  requestAnimationFrame(loop);
+}
+
+function bindHold(button,direction){
+  const press=event=>{
+    if(gameState!=="playing")return;
+    event.preventDefault();
+    keys[direction]=true;
+    player.target=null;
+    button.classList.add("pressed");
+    if(button.setPointerCapture&&event.pointerId!==undefined){
+      try{button.setPointerCapture(event.pointerId);}catch(e){}
+    }
+  };
+  const release=()=>{
+    keys[direction]=false;
+    button.classList.remove("pressed");
+  };
+  button.addEventListener("pointerdown",press);
+  button.addEventListener("pointerup",release);
+  button.addEventListener("pointercancel",release);
+  button.addEventListener("lostpointercapture",release);
+  button.addEventListener("pointerleave",event=>{if(event.buttons===0)release();});
+}
+bindHold($("leftBtn"),"left");
+bindHold($("rightBtn"),"right");
+
+canvas.addEventListener("pointerdown",event=>{
+  if(gameState!=="playing")return;
+  dragging=true;
+  canvas.setPointerCapture(event.pointerId);
+  movePlayerToPointer(event);
+});
+canvas.addEventListener("pointermove",event=>{
+  if(dragging&&gameState==="playing")movePlayerToPointer(event);
+});
+canvas.addEventListener("pointerup",()=>{dragging=false;player.target=null;});
+canvas.addEventListener("pointercancel",()=>{dragging=false;player.target=null;});
+function movePlayerToPointer(event){
+  const rect=canvas.getBoundingClientRect();
+  player.target=clamp(event.clientX-rect.left,player.w/2+5,W-player.w/2-5);
+}
+
+document.addEventListener("keydown",event=>{
+  const key=event.code==='KeyP'?'p':event.code==='KeyH'?'h':event.key.toLowerCase();
+  if(event.repeat&&(key==='p'||key==='escape'))return;
+  if(gameState==='playing'){
+    if(['arrowleft','arrowright','a','d'].includes(key))event.preventDefault();
+    if(key==='arrowleft'||key==='a'){keys.left=true;player.target=null;}
+    if(key==='arrowright'||key==='d'){keys.right=true;player.target=null;}
+    if(key==='h')useHint();
+    if(key==='p'||key==='escape')pauseGame();
+  }else if(gameState==='paused'&&(key==='p'||key==='escape')){
+    closeModal(false);
+    resumeGame();
+  }else if(!modalBackdrop.hidden&&key==="escape"&&!modalClose.hidden){
+    closeModal(true);
+  }
+});
+document.addEventListener("keyup",event=>{
+  const key=event.key.toLowerCase();
+  if(key==="arrowleft"||key==="a")keys.left=false;
+  if(key==="arrowright"||key==="d")keys.right=false;
+});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&gameState==="playing")pauseGame();
+});
+
+$("startBtn").addEventListener("click",()=>{sfx("click");startGame();});
+$("startGuideBtn").addEventListener("click",()=>{sfx("click");openGuide();});
+$("guideBtn").addEventListener("click",()=>{sfx("click");openGuide();});
+pauseBtn.addEventListener("click",pauseGame);
+hintBtn.addEventListener("click",useHint);
+$("soundBtn").addEventListener("click",()=>{
+  muted=!muted;
+  $("soundBtn").classList.toggle('muted',muted);
+  $("soundBtn").setAttribute("aria-label",muted?"تشغيل الصوت":"كتم الصوت");
+  if(!muted){initAudio();sfx("click");}
+});
+window.addEventListener("resize",resizeCanvas);
+if(window.ResizeObserver)new ResizeObserver(resizeCanvas).observe(canvas);
+
+if(!ctx){
+  $("startBtn").disabled=true;
+  $("startBtn").textContent="لوحة الرسم غير مدعومة";
+}
+resizeCanvas();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
